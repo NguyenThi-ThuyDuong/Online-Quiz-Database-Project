@@ -1,0 +1,202 @@
+﻿@model IEnumerable<Nhom28_WebsiteThiTracNghiem.Models.DETHI>
+
+@{
+    ViewBag.Title = "Thư viện đề thi - Smart Test";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-6">
+            <h6 class="text-primary fw-bold text-uppercase mb-2" style="letter-spacing: 1px;">Thư viện đề thi</h6>
+            <h2 class="fw-bold m-0 text-dark">Khám phá kho đề trắc nghiệm</h2>
+        </div>
+        <div class="col-lg-6 mt-3 mt-lg-0">
+            <form method="get" action="@Url.Action("DanhSachBaiThi", "Home")" class="d-flex justify-content-lg-end">
+                <div class="position-relative" style="min-width: 250px;">
+                    <select name="monHocId" class="form-select shadow-sm border-0 py-2 ps-3 rounded-pill" onchange="this.form.submit()">
+                        <option value="">-- Tất cả môn học --</option>
+                        @foreach (var mh in ViewBag.MonHocList)
+                        {
+                            <option value="@mh.MonHocID" @(ViewBag.CurrentMonHoc?.ToString() == mh.MonHocID.ToString() ? "selected" : "")>
+                                @mh.TenMonHoc
+                            </option>
+                        }
+                    </select>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @if (!Model.Any())
+        {
+            <div class="col-12 text-center py-5">
+                <i class="bi bi-clipboard-x display-1 text-muted opacity-25"></i>
+                <h5 class="text-muted mt-3">Rất tiếc! Không có đề thi nào phù hợp với yêu cầu.</h5>
+            </div>
+        }
+        else
+        {
+            foreach (var de in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 exam-card shadow-sm border-0 p-3 position-relative">
+                        <div class="card-body d-flex flex-column p-2">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="exam-badge">
+                                    @(de.MONHOC?.TenMonHoc ?? "Môn học")
+                                </span>
+                                <div class="text-warning small"><i class="bi bi-star-fill"></i></div>
+                            </div>
+
+                            <h5 class="fw-bold mb-3 text-dark lh-base text-truncate-2" style="min-height: 3.5rem;">
+                                @de.TenDe
+                            </h5>
+
+                            <div class="d-flex align-items-center gap-3 text-muted small mb-4 bg-light p-2 rounded-3">
+                                <span title="Số lượng câu hỏi"><i class="bi bi-question-circle-fill text-primary me-1"></i> @(de.TongSoCau ?? 0) câu</span>
+                                <span title="Thời gian dự kiến"><i class="bi bi-clock-fill text-danger me-1"></i> 45 phút</span>
+                            </div>
+
+                            <div class="mt-auto">
+                                <a href="@Url.Action("LamBai", "SinhVien", new { id = de.DeThiID })"
+                                   class="btn btn-exam w-100 fw-bold stretched-link">
+                                    Bắt đầu làm bài
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+
+    @if (ViewBag.TotalPages > 1)
+    {
+        <nav aria-label="Page navigation" class="mt-5">
+            <ul class="pagination justify-content-center gap-2">
+
+                @* Nút Trang Trước *@
+                <li class="page-item @(ViewBag.CurrentPage == 1 ? "disabled" : "")">
+                    <a class="page-link shadow-sm border-0"
+                       href="@Url.Action("DanhSachBaiThi", new { page = ViewBag.CurrentPage - 1, monHocId = ViewBag.CurrentMonHoc })"
+                       aria-label="Previous">
+                        <i class="bi bi-chevron-left"></i>
+                    </a>
+                </li>
+
+                @* Hiển thị danh sách các số trang *@
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                        <a class="page-link shadow-sm border-0 fw-bold"
+                           href="@Url.Action("DanhSachBaiThi", new { page = i, monHocId = ViewBag.CurrentMonHoc })">
+                            @i
+                        </a>
+                    </li>
+                }
+
+                @* Nút Trang Sau *@
+                <li class="page-item @(ViewBag.CurrentPage == ViewBag.TotalPages ? "disabled" : "")">
+                    <a class="page-link shadow-sm border-0"
+                       href="@Url.Action("DanhSachBaiThi", new { page = ViewBag.CurrentPage + 1, monHocId = ViewBag.CurrentMonHoc })"
+                       aria-label="Next">
+                        <i class="bi bi-chevron-right"></i>
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+    }
+</div>
+
+<style>
+    :root {
+        --primary-color: #1e3c72;
+        --accent-color: #00d2ff;
+        --card-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    /* ĐỊNH DẠNG CARD ĐỀ THI */
+    .exam-card {
+        border-radius: 20px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        background: #fff;
+    }
+
+        .exam-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(30, 60, 114, 0.15) !important;
+        }
+
+    .exam-badge {
+        background: rgba(30, 60, 114, 0.08);
+        color: var(--primary-color);
+        font-weight: 600;
+        padding: 6px 14px;
+        border-radius: 10px;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+    }
+
+    /* NÚT BẤM */
+    .btn-exam {
+        background: var(--primary-color);
+        color: white;
+        border-radius: 12px;
+        padding: 12px;
+        border: none;
+        transition: all 0.3s;
+    }
+
+        .btn-exam:hover {
+            background: var(--accent-color);
+            color: white;
+            box-shadow: 0 8px 15px rgba(0, 210, 255, 0.3);
+        }
+
+    /* PHÂN TRANG */
+    .pagination .page-link {
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px !important;
+        color: var(--primary-color);
+        background: #fff;
+        transition: all 0.3s ease;
+    }
+
+    .pagination .page-item.active .page-link {
+        background: var(--primary-color);
+        color: #fff;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(30, 60, 114, 0.3) !important;
+    }
+
+    .pagination .page-item.disabled .page-link {
+        opacity: 0.5;
+        background: #f8f9fa;
+        cursor: not-allowed;
+    }
+
+    .pagination .page-link:hover:not(.disabled) {
+        background: var(--accent-color);
+        color: #fff;
+        transform: translateY(-3px);
+    }
+
+    /* TIỆN ÍCH */
+    .text-truncate-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .bg-light {
+        background-color: #f8f9fa !important;
+    }
+</style>

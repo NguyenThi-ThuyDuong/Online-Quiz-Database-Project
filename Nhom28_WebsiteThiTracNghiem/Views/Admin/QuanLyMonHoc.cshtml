@@ -1,0 +1,205 @@
+﻿@model IEnumerable<Nhom28_WebsiteThiTracNghiem.Models.MONHOC>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Quản lý Môn Học";
+}
+
+<div class="wrapper-custom d-flex">
+
+    <!-- Sidebar -->
+    <nav class="sidebar-custom d-flex flex-column">
+        <div class="sidebar-brand p-3 fw-bold fs-5 text-white border-bottom">
+            <i class="fas fa-shield-alt me-2"></i> SMART TEST
+        </div>
+
+        <div class="sidebar-menu flex-grow-1 mt-2">
+            <a href="@Url.Action("TrangChu","Admin")" class="nav-link-custom">
+                <i class="fas fa-home me-2"></i> Dashboard
+            </a>
+            <a href="@Url.Action("QuanLyMonHoc","Admin")" class="nav-link-custom active">
+                <i class="fas fa-book me-2"></i> Quản lý Môn học
+            </a>
+            <a href="@Url.Action("DSCauHoiTheoMon","Admin")" class="nav-link-custom">
+                <i class="fas fa-question-circle me-2"></i> Ngân hàng Câu hỏi
+            </a>
+            <a href="@Url.Action("QuanLyDeThi","Admin")" class="nav-link-custom">
+                <i class="fas fa-file-alt me-2"></i> Quản lý Đề thi
+            </a>
+            <a href="@Url.Action("QuanLyLichThi","Admin")" class="nav-link-custom">
+                <i class="fas fa-calendar-check me-2"></i> Kỳ thi / Lịch thi
+            </a>
+            <a href="@Url.Action("QuanLyLopHoc","Admin")" class="nav-link-custom">
+                <i class="fas fa-users me-2"></i> Quản lý Lớp học
+            </a>
+            <a href="@Url.Action("BaoCaoThongKe","Admin")" class="nav-link-custom">
+                <i class="fas fa-chart-pie me-2"></i> Báo cáo Thống kê
+            </a>
+        </div>
+
+        <div class="p-3 border-top mt-auto">
+            <a href="/Account/Logout" class="nav-link-custom text-white">
+                <i class="fas fa-sign-out-alt me-2"></i> Đăng xuất
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="main-content flex-grow-1 p-4">
+        <h3 class="fw-bold mb-4 text-dark"><i class="fas fa-book me-2 text-primary"></i> Quản lý Môn Học</h3>
+
+        <!-- Thêm môn học -->
+        <div class="card card-custom p-3 mb-4 shadow-sm">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold text-primary m-0"><i class="fas fa-plus-circle me-2"></i> Thêm Môn Học Mới</h5>
+                <button class="btn btn-primary fw-bold btn-sm" data-bs-toggle="modal" data-bs-target="#addSubjectModal">
+                    <i class="fas fa-plus me-1"></i> Thêm Môn Học
+                </button>
+            </div>
+        </div>
+
+        <!-- Danh sách môn học -->
+        <div class="card card-custom p-0 overflow-hidden shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="bg-light text-secondary">
+                        <tr>
+                            <th class="ps-4">Mã Môn</th>
+                            <th>Tên Môn Học</th>
+                            <th class="text-center">Số Tín Chỉ</th>
+                            <th class="text-end pe-4">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4 fw-bold text-primary">@item.MonHocID</td>
+                                    <td>@item.TenMonHoc</td>
+                                    <td class="text-center">@item.SoTinChi</td>
+                                    <td class="text-end pe-4">
+                                        <a href="@Url.Action("SuaMonHoc","Admin", new { id = item.ID })" class="btn btn-action btn-light text-primary" title="Sửa">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a href="@Url.Action("XoaMonHoc","Admin", new { id = item.ID })" class="btn btn-action btn-light text-danger" title="Xóa" onclick="return confirm('Bạn có chắc muốn xóa môn này?');">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center py-4 text-muted">
+                                    <i class="fas fa-folder-open fa-2x mb-2"></i><br>
+                                    Chưa có môn học nào trong hệ thống.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Modal thêm môn học -->
+<div class="modal fade" id="addSubjectModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title fw-bold">Thêm Môn Học Mới</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="@Url.Action("TaoMonHoc","Admin")" method="post">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tên Môn Học</label>
+                        <input type="text" class="form-control" name="TenMonHoc" placeholder="Ví dụ: Toán Cao Cấp" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Số Tín Chỉ</label>
+                        <input type="number" class="form-control" name="SoTinChi" value="3" min="1" max="10">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    <button type="submit" class="btn btn-primary fw-bold">Lưu lại</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --sidebar-width: 260px;
+        --sidebar-bg: #0d47a1;
+        --sidebar-active: #1976d2;
+        --bg-light: #f0f2f5;
+    }
+
+    .wrapper-custom {
+        display: flex;
+        min-height: 100vh;
+        background-color: var(--bg-light);
+    }
+
+    .sidebar-custom {
+        width: var(--sidebar-width);
+        background-color: var(--sidebar-bg);
+        color: white;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .nav-link-custom {
+        display: flex;
+        align-items: center;
+        padding: 12px 15px;
+        color: rgba(255,255,255,0.85);
+        text-decoration: none;
+        border-radius: 6px;
+        margin: 5px 10px;
+        transition: 0.2s;
+    }
+
+        .nav-link-custom:hover {
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .nav-link-custom.active {
+            background-color: var(--sidebar-active);
+            font-weight: 700;
+            color: white;
+        }
+
+    .main-content {
+        padding: 30px;
+        flex-grow: 1;
+    }
+
+    .card-custom {
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        background: white;
+        margin-bottom: 20px;
+    }
+
+    .btn-action {
+        width: 32px;
+        height: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        margin: 0 2px;
+    }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

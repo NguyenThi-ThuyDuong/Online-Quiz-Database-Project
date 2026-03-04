@@ -1,0 +1,204 @@
+﻿@model dynamic
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var giaoVienTen = Session["TenHienThi"] ?? "Giáo viên";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tạo đề thi</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --primary-navy: #0F3D82;
+            --bg-light: #F8F9FA;
+            --header-gradient: linear-gradient(to right, #0F3D82, #2679FF);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-light);
+        }
+
+        .wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--primary-navy);
+            color: white;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-brand {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            color: var(--primary-navy);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 0;
+            flex-grow: 1;
+        }
+
+            .sidebar-menu a {
+                color: white;
+                text-decoration: none;
+                display: block;
+                padding: 12px 20px;
+                border-radius: 8px;
+                margin: 4px 10px;
+                transition: 0.2s;
+            }
+
+                .sidebar-menu a:hover, .sidebar-menu a.active {
+                    background-color: #0d6efd;
+                }
+
+        .main {
+            padding: 30px;
+        }
+        .card {
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="d-flex">
+
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-brand">
+                <a href="@Url.Action("Index","Home")" class="text-decoration-none text-dark">
+                    <i class="fas fa-shield-alt me-2"></i> SMART TEST
+                </a>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="@Url.Action("TrangChu","GiaoVien")"><i class="fas fa-chart-line me-2"></i>Tổng quan</a></li>
+                <li><a href="@Url.Action("DSCauHoiTheoMon","GiaoVien")"> <i class="fas fa-pencil-alt me-2"></i>Ngân hàng câu hỏi</a></li>
+                <li><a href="@Url.Action("QuanLyDeThi","GiaoVien")" class="active"><i class="fas fa-file-signature me-2"></i>Quản lý đề thi</a></li>
+                <li> <a href="@Url.Action("QuanLyLichThi","GiaoVien")" ><i class="fas fa-calendar-alt me-2"></i> Quản lý Lịch Thi</a></li>
+                <li>
+                    <a href="@Url.Action("QuanLyKetQuaSinhVien","GiaoVien")">
+                        <i class="fas fa-user-check me-2"></i>Kết quả sinh viên
+                    </a>
+                </li>
+            </ul>
+            <div class="p-3 border-top border-secondary mt-auto">
+                <a href="@Url.Action("Logout","Account")" class="text-white text-decoration-none d-flex align-items-center">
+                    <i class="fas fa-sign-out-alt me-2"></i> Đăng xuất
+                </a>
+            </div>
+        </nav>
+
+        <!-- MAIN -->
+        <div class="flex-grow-1 main">
+
+            <!-- HEADER -->
+            <div class="mb-4">
+                <small class="text-muted">Giáo viên: <b>@giaoVienTen</b></small>
+                <h4 class="fw-bold mt-1">
+                    <i class="fas fa-plus-circle me-2"></i>Tạo đề thi thủ công
+                </h4>
+            </div>
+
+            <!-- THÔNG BÁO -->
+            @if (TempData["ThongBao"] != null)
+            {
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle me-2"></i>@TempData["ThongBao"]
+                </div>
+            }
+
+            @if (TempData["Loi"] != null)
+            {
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-triangle me-2"></i>@TempData["Loi"]
+                </div>
+            }
+
+            <!-- FORM -->
+            <div class="card shadow-sm col-md-7">
+                <div class="card-body">
+
+                    <form method="post" action="@Url.Action("TaoDeThi","GiaoVien")">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tên đề thi</label>
+                            <input type="text"
+                                   name="TenDe"
+                                   class="form-control"
+                                   placeholder="Nhập tên đề thi"
+                                   required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Môn học</label>
+                            <select name="MonHocID" class="form-select" required>
+                                <option value="">-- Chọn môn học --</option>
+                                @foreach (var mh in ViewBag.DanhSachMon)
+                                {
+                                    <option value="@mh.MonHocID">@mh.TenMonHoc</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Thời gian làm bài (phút)</label>
+                            <input type="number"
+                                   name="ThoiGian"
+                                   class="form-control"
+                                   min="5"
+                                   required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Số lượng câu hỏi</label>
+                            <input type="number"
+                                   name="SoLuongCau"
+                                   class="form-control"
+                                   min="1"
+                                   required />
+                        </div>
+
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary fw-bold">
+                                <i class="fas fa-save me-2"></i>Tạo đề thi
+                            </button>
+
+                            <a href="@Url.Action("QuanLyDeThi","GiaoVien")"
+                               class="btn btn-secondary ms-2">
+                                <i class="fas fa-times me-2"></i>Hủy
+                            </a>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

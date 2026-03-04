@@ -1,0 +1,150 @@
+﻿@model List<Nhom28_WebsiteThiTracNghiem.ViewModels.CauHoiLamBaiVM>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="wrapper d-flex">
+    <!-- Sidebar -->
+    <nav class="sidebar d-flex flex-column">
+        <div class="sidebar-brand p-3 fw-bold fs-5 text-white border-bottom">
+            <i class="fas fa-shield-alt me-2"></i> SMART TEST
+        </div>
+        <div class="sidebar-menu flex-grow-1 mt-3">
+            <a href="@Url.Action("Index","SinhVien")" class="nav-link-custom active"><i class="fas fa-chart-line me-2"></i> Trang chủ</a>
+            <a href="@Url.Action("thongtin","SinhVien")" class="nav-link-custom"><i class="fas fa-user me-2"></i> Hồ sơ</a>
+            <a href="@Url.Action("LichThi","SinhVien")" class="nav-link-custom"><i class="fas fa-calendar-days me-2"></i> Lịch thi</a>
+            <a href="@Url.Action("LichSuThi","SinhVien")" class="nav-link-custom"><i class="fas fa-circle-check me-2"></i> Lịch sử thi</a>
+            <a href="@Url.Action("Logout","Account")" class="nav-link-custom"><i class="fas fa-right-from-bracket me-2"></i> Đăng xuất</a>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="main-content flex-grow-1 p-4">
+        <h3 class="fw-bold mb-4 text-secondary"><i class="fas fa-book-open me-2 text-primary"></i> Làm bài thi</h3>
+
+        <form method="post" action="@Url.Action("NopBai","SinhVien")">
+            <input type="hidden" name="DeThiID" value="@ViewBag.DeThiID" />
+
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                var question = Model[i];
+                <div class="card card-modern mb-4">
+                    <div class="card-header card-header-modern fw-bold">
+                        <i class="fas fa-question-circle me-2"></i> Câu hỏi @(i+1)
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-3">@Html.Raw(question.NoiDung)</p>
+                        @foreach (var d in question.DapAns)
+                        {
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="@question.CauHoiID" value="@d.DapAnID" id="@d.DapAnID" required>
+                                <label class="form-check-label" for="@d.DapAnID">@d.NoiDungDapAn</label>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+
+            <div class="d-flex justify-content-end">
+                <button type="submit" class="btn btn-gradient fw-bold px-4 py-2">
+                    <i class="fas fa-paper-plane me-1"></i> Nộp bài
+                </button>
+            </div>
+        </form>
+    </main>
+</div>
+
+<style>
+    :root {
+        --sidebar-width: 260px;
+        --sidebar-bg: #0d47a1;
+        --sidebar-active: #1976d2;
+        --bg-light: #f0f2f5;
+        --header-gradient: linear-gradient(to right, #0F3D82, #2679FF);
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background-color: var(--bg-light);
+    }
+
+    .wrapper {
+        display: flex;
+        min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: var(--sidebar-width);
+        background-color: var(--sidebar-bg);
+        color: white;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .nav-link-custom {
+        display: flex;
+        align-items: center;
+        padding: 12px 20px;
+        color: rgba(255,255,255,0.85);
+        text-decoration: none;
+        border-radius: 6px;
+        margin: 5px 10px;
+        transition: 0.2s;
+    }
+
+        .nav-link-custom:hover {
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .nav-link-custom.active {
+            background-color: var(--sidebar-active);
+            font-weight: 700;
+            color: white;
+        }
+
+    /* Main content */
+    .main-content {
+        padding: 30px;
+        flex-grow: 1;
+    }
+
+    /* Card câu hỏi hiện đại */
+    .card-modern {
+        border-radius: 16px;
+        overflow: hidden;
+        background: #ffffff;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+        .card-modern:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+
+    .card-header-modern {
+        background: var(--header-gradient);
+        color: white;
+        font-size: 1.1rem;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Button nộp bài */
+    .btn-gradient {
+        background: linear-gradient(135deg, #0F3D82, #2679FF);
+        border: none;
+        border-radius: 8px;
+        color: white;
+        transition: 0.3s;
+    }
+
+        .btn-gradient:hover {
+            background: linear-gradient(135deg, #2679FF, #0F3D82);
+            transform: translateY(-2px);
+        }
+</style>

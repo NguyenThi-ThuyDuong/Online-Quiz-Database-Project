@@ -1,0 +1,273 @@
+﻿@model List<Nhom28_WebsiteThiTracNghiem.Models.LichThiDTO>
+@{
+    ViewBag.Title = "Quản lý Lịch Thi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ngân hàng Câu hỏi - Smart Test</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --primary-navy: #0F3D82;
+            --primary-blue: #0d6efd;
+            --bg-light: #F8F9FA;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-light);
+        }
+
+        .wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--primary-navy);
+            color: white;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-brand {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            background-color: white;
+            color: var(--primary-navy);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 0;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+            .sidebar-menu a {
+                display: flex;
+                align-items: center;
+                padding: 12px 20px;
+                margin: 4px 10px;
+                color: rgba(255,255,255,0.85);
+                text-decoration: none;
+                border-radius: 8px;
+                transition: 0.2s;
+            }
+
+                .sidebar-menu a.active, .sidebar-menu a:hover {
+                    background-color: var(--primary-blue);
+                    color: white;
+                }
+        .main-content {
+            margin-left: 260px;
+            padding: 30px;
+        }
+
+        .card-custom {
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            background: white;
+            /* Main content */
+            .main-content {
+            flex-grow: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .content-inner {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .admin-header {
+            width: 100%;
+            background: white;
+            padding: 15px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 12px;
+        }
+
+        .card-custom {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            background: white;
+            transition: transform 0.2s;
+        }
+
+            .card-custom:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            }
+
+        .badge-de {
+            background-color: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .badge-tb {
+            background-color: #fff3cd;
+            color: #664d03;
+        }
+
+        .badge-kho {
+            background-color: #f8d7da;
+            color: #842029;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-brand">
+                <a href="@Url.Action("Index","Home")" class="text-decoration-none text-dark">
+                    <i class="fas fa-shield-alt me-2"></i> SMART TEST
+                </a>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="@Url.Action("TrangChu","GiaoVien")"><i class="fas fa-chart-line me-2"></i>Tổng quan</a></li>
+                <li><a href="@Url.Action("DSCauHoiTheoMon","GiaoVien")"> <i class="fas fa-pencil-alt me-2"></i>Ngân hàng câu hỏi</a></li>
+                <li><a href="@Url.Action("QuanLyDeThi","GiaoVien")"><i class="fas fa-file-signature me-2"></i>Quản lý đề thi</a></li>
+                <li> <a href="@Url.Action("QuanLyLichThi","GiaoVien")" class="active"><i class="fas fa-calendar-alt me-2"></i> Quản lý Lịch Thi</a></li>
+                <li>
+                    <a  href="@Url.Action("QuanLyKetQuaSinhVien","GiaoVien")">
+                        <i class="fas fa-user-check me-2"></i>Kết quả sinh viên
+                    </a>
+                </li>
+            </ul>
+            <div class="p-3 border-top border-secondary mt-auto">
+                <a href="@Url.Action("Logout","Account")" class="text-white text-decoration-none d-flex align-items-center">
+                    <i class="fas fa-sign-out-alt me-2"></i> Đăng xuất
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <h3 class="fw-bold mb-4">Quản lý Lịch Thi</h3>
+
+            <!-- Thông báo -->
+            @if (TempData["ThongBao"] != null)
+            {
+                <div class="alert alert-success">@TempData["ThongBao"]</div>
+            }
+            @if (TempData["Loi"] != null)
+            {
+                <div class="alert alert-danger">@TempData["Loi"]</div>
+            }
+
+            <!-- Form thêm lịch thi -->
+            <div class="card card-custom p-4">
+                <h5>Thêm lịch thi mới</h5>
+                <form action="@Url.Action("ThemLichThi","GiaoVien")" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label>Đề Thi</label>
+                            @Html.DropDownList("deThiID", (SelectList)ViewBag.DSDeThi, "-- Chọn đề thi --", new { @class = "form-select" })
+                        </div>
+                        <div class="col-md-3">
+                            <label>Lớp</label>
+                            @Html.DropDownList("lopID", (SelectList)ViewBag.DSLop, "-- Chọn lớp --", new { @class = "form-select" })
+                        </div>
+                        <div class="col-md-2">
+                            <label>Ngày Thi</label>
+                            <input type="date" name="ngayThi" class="form-control" required />
+                        </div>
+                        <div class="col-md-2">
+                            <label>Giờ Bắt Đầu</label>
+                            <input type="time" name="gioBatDau" class="form-control" required />
+                        </div>
+                        <div class="col-md-2">
+                            <label>Giờ Kết Thúc</label>
+                            <input type="time" name="gioKetThuc" class="form-control" required />
+                        </div>
+                        <div class="col-md-3 mt-2">
+                            <label>Hình Thức</label>
+                            <input type="text" name="hinhThuc" class="form-control" />
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-3">Thêm Lịch Thi</button>
+                </form>
+            </div>
+
+            <!-- Danh sách lịch thi -->
+            <div class="card card-custom p-4">
+                <h5>Danh sách Lịch Thi</h5>
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Đề Thi</th>
+                            <th>Lớp</th>
+                            <th>Ngày Thi</th>
+                            <th>Giờ Bắt Đầu</th>
+                            <th>Giờ Kết Thúc</th>
+                            <th>Hình Thức</th>
+                            <th>Trạng Thái</th>
+                            <th>Hành Động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.LichThiID</td>
+                                <td>@item.TenDe</td>
+                                <td>@item.TenLop</td>
+                                <td>@(item.NgayThi.HasValue ? item.NgayThi.Value.ToString("dd/MM/yyyy"):"")</td>
+                                <td>@(item.GioBatDau.HasValue ? item.GioBatDau.Value.ToString(@"hh\:mm"):"")</td>
+                                <td>@(item.GioKetThuc.HasValue ? item.GioKetThuc.Value.ToString(@"hh\:mm"):"")</td>
+                                <td>@item.HinhThuc</td>
+                                <td>@item.TrangThai</td>
+                                <td>
+                                    <form action="@Url.Action("SuaLichThi","GiaoVien")" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@item.ID" />
+                                        <input type="date" name="ngayThi" value="@(item.NgayThi.HasValue ? item.NgayThi.Value.ToString("yyyy-MM-dd"):"")" class="form-control mb-1" />
+                                        <input type="time" name="gioBatDau" value="@(item.GioBatDau.HasValue ? item.GioBatDau.Value.ToString(@"hh\:mm"):"")" class="form-control mb-1" />
+                                        <input type="time" name="gioKetThuc" value="@(item.GioKetThuc.HasValue ? item.GioKetThuc.Value.ToString(@"hh\:mm"):"")" class="form-control mb-1" />
+                                        <input type="text" name="hinhThuc" value="@item.HinhThuc" class="form-control mb-1" />
+                                        <button type="submit" class="btn btn-sm btn-success mb-1">Cập nhật</button>
+                                    </form>
+                                    <form action="@Url.Action("XoaLichThi","GiaoVien")" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@item.ID" />
+                                        <button type="submit" onclick="return confirm('Bạn có chắc muốn xóa lịch thi này?');" class="btn btn-sm btn-danger">Xóa</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+ 
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

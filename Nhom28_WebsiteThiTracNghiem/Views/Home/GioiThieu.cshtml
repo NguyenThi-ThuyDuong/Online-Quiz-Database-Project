@@ -1,0 +1,210 @@
+﻿@using Nhom28_WebsiteThiTracNghiem.Models
+@{
+    ViewBag.Title = "Giới thiệu - Smart Test";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    :root {
+        --primary-blue: #1e3c72;
+        --accent-cyan: #00d2ff;
+        --bg-gradient: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    }
+
+    /* Hero Section */
+    .hero-about {
+        background: var(--bg-gradient);
+        position: relative;
+        overflow: hidden;
+        border-radius: 0 0 50px 50px;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('../../content/anh5.jpg') no-repeat center center;
+        background-size: cover;
+        opacity: 0.15;
+        z-index: 0;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Feature Cards */
+    .feature-card {
+        border: none;
+        border-radius: 20px;
+        transition: all 0.3s ease;
+        background: #fff;
+    }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(30, 60, 114, 0.1) !important;
+        }
+
+    .icon-wrapper {
+        width: 70px;
+        height: 70px;
+        background: rgba(30, 60, 114, 0.05);
+        color: var(--primary-blue);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 18px;
+        font-size: 2rem;
+        margin: 0 auto 20px;
+        transition: 0.3s;
+    }
+
+    .feature-card:hover .icon-wrapper {
+        background: var(--primary-blue);
+        color: #fff;
+    }
+
+    /* Images */
+    .img-custom {
+        width: 100%;
+        max-height: 350px;
+        object-fit: cover;
+        border-radius: 25px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    /* List Items */
+    .list-custom li {
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+    }
+
+    .list-custom i {
+        color: var(--accent-cyan);
+        font-size: 1.2rem;
+        margin-right: 12px;
+    }
+
+    /* Guide Section */
+    .guide-block {
+        background: #fff;
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    }
+</style>
+
+<section class="hero-about text-center text-white py-5 mb-5">
+    <div class="hero-overlay"></div>
+    <div class="container py-5 hero-content">
+        <h1 class="display-4 fw-bold mb-3">
+            Nền tảng <span style="color: var(--accent-cyan)">Thi Trắc Nghiệm</span> Thông Minh
+        </h1>
+        <p class="lead opacity-75 mb-4 mx-auto" style="max-width: 700px;">
+            Smart Test cung cấp môi trường thi cử chuyên nghiệp, giúp học sinh bứt phá điểm số và giáo viên quản lý dễ dàng.
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="/Home/DanhSachBaiThi" class="btn btn-light rounded-pill px-4 py-2 fw-bold text-primary">Khám phá đề thi</a>
+            <a href="/Account/Register" class="btn btn-outline-light rounded-pill px-4 py-2">Tham gia ngay</a>
+        </div>
+    </div>
+</section>
+
+<section class="container mb-5 pb-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card feature-card p-4 text-center shadow-sm h-100">
+                <div class="icon-wrapper"><i class="bi bi-lightning-charge"></i></div>
+                <h5 class="fw-bold text-dark">Thi trực tuyến nhanh</h5>
+                <p class="text-muted small">Làm bài mọi lúc, giao diện mượt mà trên mọi thiết bị di động và máy tính.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-card p-4 text-center shadow-sm h-100">
+                <div class="icon-wrapper"><i class="bi bi-shield-check"></i></div>
+                <h5 class="fw-bold text-dark">Bảo mật tuyệt đối</h5>
+                <p class="text-muted small">Hệ thống tự động lưu bài làm ngay cả khi mất kết nối internet đột ngột.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-card p-4 text-center shadow-sm h-100">
+                <div class="icon-wrapper"><i class="bi bi-graph-up-arrow"></i></div>
+                <h5 class="fw-bold text-dark">Phân tích kết quả</h5>
+                <p class="text-muted small">Xem đáp án chi tiết và thống kê điểm số ngay sau khi nhấn nút nộp bài.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5" style="background-color: #f0f4f8;">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <h2 class="fw-bold mb-4" style="color: var(--primary-blue)">Tại sao nên chọn Smart Test?</h2>
+                <ul class="list-unstyled list-custom">
+                    <li><i class="bi bi-check-circle-fill"></i><span>Kho đề thi đa dạng, cập nhật liên tục hàng tuần.</span></li>
+                    <li><i class="bi bi-check-circle-fill"></i><span>Chấm điểm tự động chính xác 100%.</span></li>
+                    <li><i class="bi bi-check-circle-fill"></i><span>Lịch sử làm bài được lưu trữ vĩnh viễn để ôn tập.</span></li>
+                    <li><i class="bi bi-check-circle-fill"></i><span>Giao diện thân thiện, dễ sử dụng cho mọi lứa tuổi.</span></li>
+                </ul>
+            </div>
+            <div class="col-lg-6">
+                <img src="~/Content/anh2.jpg" alt="Lợi ích" class="img-custom" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5 my-5">
+    <div class="guide-block">
+        <div class="row g-0 align-items-center">
+            <div class="col-lg-6 p-4 p-md-5">
+                <h2 class="fw-bold mb-4" style="color: var(--primary-blue)">4 bước để bắt đầu</h2>
+                <div class="d-flex mb-4">
+                    <div class="me-3 fw-bold fs-4 text-primary opacity-50">01.</div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Tạo tài khoản</h6>
+                        <p class="text-muted small mb-0">Đăng ký nhanh bằng tên và email để quản lý lịch sử thi.</p>
+                    </div>
+                </div>
+                <div class="d-flex mb-4">
+                    <div class="me-3 fw-bold fs-4 text-primary opacity-50">02.</div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Chọn môn học</h6>
+                        <p class="text-muted small mb-0">Lọc đề thi theo môn học bạn đang muốn ôn luyện.</p>
+                    </div>
+                </div>
+                <div class="d-flex mb-4">
+                    <div class="me-3 fw-bold fs-4 text-primary opacity-50">03.</div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Thực hiện bài thi</h6>
+                        <p class="text-muted small mb-0">Làm bài trong thời gian quy định, hệ thống tự nộp khi hết giờ.</p>
+                    </div>
+                </div>
+                <div class="d-flex mb-0">
+                    <div class="me-3 fw-bold fs-4 text-primary opacity-50">04.</div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Cải thiện kỹ năng</h6>
+                        <p class="text-muted small mb-0">Xem lại các câu sai để rút kinh nghiệm cho lần thi tới.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block">
+                <img src="~/Content/anh3.jpg" alt="Hướng dẫn" style="width: 100%; height: 100%; object-fit: cover; min-height: 500px;" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container text-center py-5 mb-5 rounded-4 shadow-sm" style="background: var(--light-bg); border: 2px dashed #dee2e6;">
+    <h2 class="fw-bold text-dark">Sẵn sàng trải nghiệm ngay hôm nay?</h2>
+    <p class="text-muted mb-4">Hoàn toàn miễn phí cho các bài luyện tập cơ bản.</p>
+    <a href="/Home/DanhSachBaiThi" class="btn btn-primary-custom rounded-pill px-5 py-3 fw-bold shadow">
+        <i class="bi bi-play-fill me-2"></i>BẮT ĐẦU NGAY
+    </a>
+</section>

@@ -1,0 +1,221 @@
+﻿@model Nhom28_WebsiteThiTracNghiem.Models.CauHoiDTO
+@{
+   Layout = "~/Views/Shared/_Layout.cshtml";
+    char labelIndex = 'A';
+} 
+
+
+
+<div class="wrapper-custom d-flex">
+
+    <!-- Sidebar -->
+    <nav class="sidebar-custom d-flex flex-column">
+        <div class="sidebar-brand p-3 fw-bold fs-5 text-white border-bottom">
+            <i class="fas fa-shield-alt me-2"></i> SMART TEST
+        </div>
+
+        <div class="sidebar-menu flex-grow-1 mt-2">
+            <a href="@Url.Action("TrangChu","Admin")" class="nav-link-custom">
+                <i class="fas fa-home me-2"></i> Dashboard
+            </a>
+            <a href="@Url.Action("QuanLyMonHoc","Admin")" class="nav-link-custom">
+                <i class="fas fa-book me-2"></i> Quản lý Môn học
+            </a>
+            <a href="@Url.Action("DSCauHoiTheoMon","Admin")" class="nav-link-custom active">
+                <i class="fas fa-question-circle me-2"></i> Ngân hàng Câu hỏi
+            </a>
+            <a href="@Url.Action("QuanLyDeThi","Admin")" class="nav-link-custom">
+                <i class="fas fa-file-alt me-2"></i> Quản lý Đề thi
+            </a>
+            <a href="@Url.Action("QuanLyLichThi","Admin")" class="nav-link-custom">
+                <i class="fas fa-calendar-check me-2"></i> Kỳ thi / Lịch thi
+            </a>
+            <a href="@Url.Action("QuanLyLopHoc","Admin")" class="nav-link-custom">
+                <i class="fas fa-users me-2"></i> Quản lý Lớp học
+            </a>
+            <a href="@Url.Action("BaoCaoThongKe","Admin")" class="nav-link-custom">
+                <i class="fas fa-chart-pie me-2"></i> Báo cáo Thống kê
+            </a>
+        </div>
+
+        <div class="p-3 border-top mt-auto">
+            <a href="/Account/Logout" class="nav-link-custom text-white">
+                <i class="fas fa-sign-out-alt me-2"></i> Đăng xuất
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <div class="main-content">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="fw-bold text-secondary">Chi tiết Câu hỏi</h4>
+            <a href="@Url.Action("DSCauHoiTheoMon", "Admin")" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-2"></i> Quay lại
+            </a>
+        </div>
+
+        <div class="content-box">
+            <div class="question-header">
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="badge bg-light text-primary fw-bold">@Model.TenMonHoc</span>
+                    <span class="badge bg-warning text-dark">@Model.DoKho</span>
+                </div>
+                <h5 class="fw-bold mb-0" style="line-height: 1.6;">@Html.Raw(Model.NoiDung)</h5>
+                <div class="mt-2 small opacity-75">
+                    Mã câu hỏi: @Model.CauHoiID | Người tạo: @Model.NguoiTao
+                </div>
+            </div>
+
+            <div class="p-4">
+                <h6 class="fw-bold text-muted mb-3 text-uppercase">Danh sách đáp án:</h6>
+
+                @if (Model.DSDapAn != null && Model.DSDapAn.Count > 0)
+                {
+                    foreach (var item in Model.DSDapAn)
+                    {
+                        string classDung = (item.Dung == true) ? "correct" : "";
+                        <div class="answer-item @classDung">
+                            <span class="ans-label">Câu @(labelIndex++):</span>
+                            <span class="flex-grow-1">@item.NoiDungDapAn</span>
+                            @if (item.Dung == true)
+                            {
+                                <i class="fas fa-check-circle check-icon"></i>
+                            }
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="alert alert-warning">Không tìm thấy đáp án nào cho câu hỏi này.</div>
+                }
+            </div>
+
+            <div class="p-3 border-top bg-white d-flex justify-content-end gap-2 rounded-bottom">
+                <a href="@Url.Action("SuaDapAn", "Admin", new { id = Model.CauHoiID })" class="btn btn-primary">
+                    <i class="fas fa-edit me-1"></i> Sửa câu hỏi
+                </a>
+
+                <form action="@Url.Action("Delete", "Admin")" method="post" onsubmit="return confirm('CẢNH BÁO: Bạn có chắc chắn muốn xóa vĩnh viễn câu hỏi này không? Hành động này không thể hoàn tác!');">
+                    <input type="hidden" name="id" value="@Model.CauHoiID" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash me-1"></i> Xóa
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        @if (TempData["ThongBao"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+                <i class="fas fa-check-circle me-2"></i> @TempData["ThongBao"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    /* Main content */ .main-content {
+        margin-left: 260px;
+        padding: 30px;
+    }
+
+    .content-box {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        margin-bottom: 20px;
+    }
+
+    .question-header {
+        background: linear-gradient(to right, #0F3D82, #2679FF);
+        color: white;
+        padding: 25px;
+        border-radius: 12px 12px 0 0;
+    }
+
+    .answer-item {
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        background: #fff;
+        transition: 0.2s;
+    }
+
+        .answer-item.correct {
+            background-color: #d1e7dd;
+            border-color: #badbcc;
+            color: #0f5132;
+        }
+
+    .ans-label {
+        font-weight: bold;
+        width: 60px;
+    }
+
+    .check-icon {
+        font-size: 1.2rem;
+        margin-left: auto;
+        color: #198754;
+    }
+    :root {
+        --sidebar-width: 260px;
+        --sidebar-bg: #0d47a1;
+        --sidebar-active: #1976d2;
+        --bg-light: #f0f2f5;
+    }
+
+    .wrapper-custom {
+        display: flex;
+        min-height: 100vh;
+        background-color: var(--bg-light);
+    }
+
+    .sidebar-custom {
+        width: var(--sidebar-width);
+        background-color: var(--sidebar-bg);
+        color: white;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .nav-link-custom {
+        display: flex;
+        align-items: center;
+        padding: 12px 15px;
+        color: rgba(255,255,255,0.85);
+        text-decoration: none;
+        border-radius: 6px;
+        margin: 5px 10px;
+        transition: 0.2s;
+    }
+
+        .nav-link-custom:hover {
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .nav-link-custom.active {
+            background-color: var(--sidebar-active);
+            font-weight: 700;
+            color: white;
+        }
+
+    .main-content {
+        padding: 30px;
+        flex-grow: 1;
+    }
+
+    .card-custom {
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        background: white;
+        margin-bottom: 20px;
+    }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

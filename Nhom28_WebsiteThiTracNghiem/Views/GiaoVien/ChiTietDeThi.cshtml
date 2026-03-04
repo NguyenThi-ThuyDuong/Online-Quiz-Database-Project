@@ -1,0 +1,173 @@
+﻿@model IEnumerable<Nhom28_WebsiteThiTracNghiem.Models.CAUHOI>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Chi tiết đề thi";
+    var dsDapAn = ViewBag.DapAn as List<Nhom28_WebsiteThiTracNghiem.Models.DAPAN>;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết đề thi</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --primary-navy: #0F3D82;
+            --bg-light: #F8F9FA;
+            --header-gradient: linear-gradient(to right, #0F3D82, #2679FF);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-light);
+        }
+
+        .wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--primary-navy);
+            color: white;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-brand {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            color: var(--primary-navy);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 0;
+            flex-grow: 1;
+        }
+
+            .sidebar-menu a {
+                color: white;
+                text-decoration: none;
+                display: block;
+                padding: 12px 20px;
+                border-radius: 8px;
+                margin: 4px 10px;
+                transition: 0.2s;
+            }
+
+                .sidebar-menu a:hover, .sidebar-menu a.active {
+                    background-color: #0d6efd;
+                }
+
+        .main {
+            padding: 30px;
+        }
+
+        .card-question {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="d-flex">
+
+       
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-brand">
+                <a href="@Url.Action("Index","Home")" class="text-decoration-none text-dark">
+                    <i class="fas fa-shield-alt me-2"></i> SMART TEST
+                </a>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="@Url.Action("TrangChu","GiaoVien")"><i class="fas fa-chart-line me-2"></i>Tổng quan</a></li>
+                <li><a href="@Url.Action("DSCauHoiTheoMon","GiaoVien")"> <i class="fas fa-pencil-alt me-2"></i>Ngân hàng câu hỏi</a></li>
+                <li><a href="@Url.Action("QuanLyDeThi","GiaoVien")"><i class="fas fa-file-signature me-2"></i>Quản lý đề thi</a></li>
+                <li> <a href="@Url.Action("QuanLyLichThi","GiaoVien")" class="active"><i class="fas fa-calendar-alt me-2"></i> Quản lý Lịch Thi</a></li>
+                <li>
+                    <a href="@Url.Action("QuanLyKetQuaSinhVien","GiaoVien")">
+                        <i class="fas fa-user-check me-2"></i>Kết quả sinh viên
+                    </a>
+                </li>
+            </ul>
+            <div class="p-3 border-top border-secondary mt-auto">
+                <a href="@Url.Action("Logout","Account")" class="text-white text-decoration-none d-flex align-items-center">
+                    <i class="fas fa-sign-out-alt me-2"></i> Đăng xuất
+                </a>
+            </div>
+        </nav>
+
+        <!-- MAIN CONTENT (THAY NỘI DUNG CHI TIẾT) -->
+        <div class="flex-grow-1 main">
+
+            <!-- HEADER -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+
+                <a href="@Url.Action("QuanLyDeThi","GiaoVien")"
+                   class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Quay lại
+                </a>
+            </div>
+
+            <hr />
+
+            <!-- DANH SÁCH CÂU HỎI -->
+            @if (Model != null && Model.Any())
+            {
+                int stt = 1;
+
+                foreach (var ch in Model)
+                {
+                    <div class="card-question">
+                        <p class="fw-bold">
+                            Câu @stt: @ch.NoiDung
+                        </p>
+
+                        <ul class="list-group">
+                            @foreach (var da in dsDapAn.Where(x => x.CauHoiID == ch.CauHoiID))
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center @(da.Dung == true ? "list-group-item-success" : "")">
+                                    @da.NoiDungDapAn @if (da.Dung == true)
+                                    {<span class="badge bg-success">Đúng</span>}
+                                </li>
+                            }
+                        </ul>
+                    </div>
+
+                    stt++;
+                }
+            }
+            else
+            {
+                <div class="alert alert-warning">
+                    Không có câu hỏi nào trong đề thi
+                </div>
+            }
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

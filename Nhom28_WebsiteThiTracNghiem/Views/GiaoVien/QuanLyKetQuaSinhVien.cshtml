@@ -1,0 +1,212 @@
+﻿@model IEnumerable<Nhom28_WebsiteThiTracNghiem.Models.KetQuaSinhVienDTO>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var giaoVienTen = Session["TenHienThi"] ?? "Giáo viên";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Kết quả sinh viên</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --primary-navy: #0F3D82;
+            --primary-blue: #0d6efd;
+            --bg-light: #F8F9FA;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-light);
+        }
+
+        .wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--primary-navy);
+            color: white;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-brand {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            background-color: white;
+            color: var(--primary-navy);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 0;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+            .sidebar-menu a {
+                display: flex;
+                align-items: center;
+                padding: 12px 20px;
+                margin: 4px 10px;
+                color: rgba(255,255,255,0.85);
+                text-decoration: none;
+                border-radius: 8px;
+                transition: 0.2s;
+            }
+
+                .sidebar-menu a.active, .sidebar-menu a:hover {
+                    background-color: var(--primary-blue);
+                    color: white;
+                }
+
+        .main {
+            margin-left: 260px;
+            padding: 30px;
+        }
+
+        .table-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .badge-score {
+            font-size: 0.9rem;
+            padding: 6px 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="d-flex">
+
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-brand">
+                <a href="@Url.Action("Index","Home")" class="text-decoration-none text-dark">
+                    <i class="fas fa-shield-alt me-2"></i> SMART TEST
+                </a>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="@Url.Action("TrangChu","GiaoVien")"><i class="fas fa-chart-line me-2"></i>Tổng quan</a></li>
+                <li><a href="@Url.Action("DSCauHoiTheoMon","GiaoVien")"> <i class="fas fa-pencil-alt me-2"></i>Ngân hàng câu hỏi</a></li>
+                <li><a href="@Url.Action("QuanLyDeThi","GiaoVien")"><i class="fas fa-file-signature me-2"></i>Quản lý đề thi</a></li>
+                <li> <a href="@Url.Action("QuanLyLichThi","GiaoVien")" ><i class="fas fa-calendar-alt me-2"></i> Quản lý Lịch Thi</a></li>
+                <li>
+                    <a href="@Url.Action("QuanLyKetQuaSinhVien","GiaoVien")" class="active">
+                        <i class="fas fa-user-check me-2"></i>Kết quả sinh viên
+                    </a>
+                </li>
+            </ul>
+            <div class="p-3 border-top border-secondary mt-auto">
+                <a href="@Url.Action("Logout","Account")" class="text-white text-decoration-none d-flex align-items-center">
+                    <i class="fas fa-sign-out-alt me-2"></i> Đăng xuất
+                </a>
+            </div>
+        </nav>
+
+        <!-- MAIN -->
+        <div class="flex-grow-1 main">
+
+            <!-- HEADER -->
+            <div class="mb-4">
+                <small class="text-muted">Giáo viên: <b>@giaoVienTen</b></small>
+                <h4 class="fw-bold mt-1">
+                    <i class="fas fa-poll me-2 text-primary"></i>
+                    Kết quả làm bài của sinh viên
+                </h4>
+            </div>
+
+            <!-- TABLE -->
+            <div class="table-card">
+                <h5 class="fw-bold text-primary mb-3">
+                    <i class="fas fa-list me-2"></i>Danh sách bài làm
+                </h5>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Sinh viên</th>
+                                <th>Đề thi</th>
+                                <th>Điểm</th>
+                                <th>Thời gian nộp</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                int stt = 1;
+                                foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@stt</td>
+
+                                        <td>
+                                            <div class="fw-bold">@item.HoTen</div>
+                                            <small class="text-muted">@item.UserID</small>
+                                        </td>
+
+                                        <td>
+                                            <span class="fw-bold">@item.TenDe</span>
+                                        </td>
+
+                                        <td>
+                                            <span class="badge badge-score
+                                        @(item.Diem >= 5 ? "bg-success" : "bg-danger")">
+                                                @item.Diem
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            <i class="far fa-clock me-1"></i>
+                                            @(item.ThoiGianNop.HasValue
+                                        ? item.ThoiGianNop.Value.ToString("dd/MM/yyyy HH:mm")
+                                        : "--")
+                                        </td>
+                                    </tr>
+
+                                    stt++;
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-4">
+                                        <i class="fas fa-folder-open fa-2x mb-2"></i><br />
+                                        Chưa có sinh viên làm bài
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

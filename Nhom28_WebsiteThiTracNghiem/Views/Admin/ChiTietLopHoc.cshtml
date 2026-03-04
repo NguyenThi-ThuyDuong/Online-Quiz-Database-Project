@@ -1,0 +1,279 @@
+﻿@model IEnumerable<Nhom28_WebsiteThiTracNghiem.Models.BaiLamDTO>
+
+@{
+    ViewBag.Title = "Chi tiết Lớp học: " + ViewBag.TenLop;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.ActivePage = "QuanLyLopHoc";
+}
+
+<style>
+    :root {
+        --sidebar-bg: #0d47a1;
+        --sidebar-hover: #1565c0;
+        --sidebar-active: #1976d2;
+        --main-bg: #f0f2f5;
+    }
+
+    .wrapper {
+        display: flex;
+        min-height: 100vh;
+        overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 260px;
+        background-color: var(--sidebar-bg);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+        box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    }
+
+    .sidebar-brand {
+        padding: 20px;
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: white;
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+    }
+
+    .sidebar-menu {
+        flex-grow: 1;
+        overflow-y: auto;
+        padding: 10px;
+        margin: 0;
+        list-style: none;
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        padding: 12px 15px;
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        transition: 0.2s;
+        border-radius: 6px;
+        margin-bottom: 5px;
+        font-weight: 500;
+    }
+
+        .nav-link:hover {
+            background-color: var(--sidebar-hover);
+            color: white;
+        }
+
+        .nav-link.active {
+            background-color: var(--sidebar-active);
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+    .menu-icon {
+        width: 25px;
+        margin-right: 10px;
+        text-align: center;
+        font-size: 1.1rem;
+    }
+
+    /* Main content */
+    main.main {
+        flex-grow: 1;
+        background-color: var(--main-bg);
+        overflow-y: auto;
+        padding: 30px;
+    }
+
+    .table-card {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        border: none;
+    }
+
+    .badge-status {
+        padding: 6px 12px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .stat-box {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 15px;
+        text-align: center;
+        border: 1px solid #dee2e6;
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+        font-weight: bold;
+        display: block;
+        margin-top: 5px;
+    }
+</style>
+
+<div class="wrapper">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <a href="@Url.Action("Index","Home")" class="text-white text-decoration-none">
+                <i class="fas fa-shield-alt me-2"></i> SMART TEST
+            </a>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="@Url.Action("TrangChu","Admin")" class="nav-link @(ViewBag.ActivePage=="TrangChu"?"active":"")"><i class="fas fa-home me-2"></i> Dashboard</a></li>
+            <li><a href="@Url.Action("QuanLyMonHoc","Admin")" class="nav-link @(ViewBag.ActivePage=="QuanLyMonHoc"?"active":"")"><i class="fas fa-book me-2"></i> Quản lý Môn học</a></li>
+            <li><a href="@Url.Action("DSCauHoiTheoMon","Admin")" class="nav-link @(ViewBag.ActivePage=="DSCauHoiTheoMon"?"active":"")"><i class="fas fa-question-circle me-2"></i> Ngân hàng Câu hỏi</a></li>
+            <li><a href="@Url.Action("QuanLyDeThi","Admin")" class="nav-link @(ViewBag.ActivePage=="QuanLyDeThi"?"active":"")"><i class="fas fa-file-alt me-2"></i> Quản lý Đề thi</a></li>
+            <li><a href="@Url.Action("QuanLyLichThi","Admin")" class="nav-link @(ViewBag.ActivePage=="QuanLyLichThi"?"active":"")"><i class="fas fa-calendar-check me-2"></i> Kỳ thi / Lịch thi</a></li>
+            <li><a href="@Url.Action("QuanLyLopHoc","Admin")" class="nav-link @(ViewBag.ActivePage=="QuanLyLopHoc"?"active":"")"><i class="fas fa-users me-2"></i> Quản lý Lớp học</a></li>
+            <li><a href="@Url.Action("BaoCaoThongKe","Admin")" class="nav-link @(ViewBag.ActivePage=="BaoCaoThongKe"?"active":"")"><i class="fas fa-chart-pie me-2"></i> Báo cáo Thống kê</a></li>
+        </ul>
+        <div class="p-3">
+            <a href="/Account/Logout" class="nav-link text-white d-flex align-items-center">
+                <i class="fas fa-sign-out-alt me-2"></i> Đăng xuất
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="main">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <a href="@Url.Action("QuanLyLopHoc", "Admin")" class="text-decoration-none text-muted small"><i class="fas fa-arrow-left me-1"></i> Quay lại</a>
+                <h3 class="fw-bold text-dark m-0 mt-1">Lớp: @ViewBag.TenLop</h3>
+            </div>
+            <button class="btn btn-success fw-bold text-white"><i class="fas fa-file-excel me-2"></i> Xuất Excel</button>
+        </div>
+
+        <div class="card table-card p-4">
+            <h5 class="fw-bold text-primary mb-4">Kết quả bài làm</h5>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-3 border-0">Mã Bài</th>
+                            <th class="border-0">Học Sinh</th>
+                            <th class="border-0">Mã Đề</th>
+                            <th class="border-0">Ngày Nộp</th>
+                            <th class="border-0">Điểm Số</th>
+                            <th class="border-0">Xếp Loại</th>
+                            <th class="text-end pe-3 border-0">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                decimal diem = item.Diem ?? 0;
+                                string badgeClass = "", xepLoai = "";
+
+                                if (diem >= 9) { badgeClass = "bg-success-subtle text-success"; xepLoai = "Xuất sắc"; }
+                                else if (diem >= 8) { badgeClass = "bg-primary-subtle text-primary"; xepLoai = "Giỏi"; }
+                                else if (diem >= 6.5m) { badgeClass = "bg-info-subtle text-info"; xepLoai = "Khá"; }
+                                else if (diem >= 5) { badgeClass = "bg-warning-subtle text-warning"; xepLoai = "Trung bình"; }
+                                else { badgeClass = "bg-danger-subtle text-danger"; xepLoai = "Yếu"; }
+
+                                <tr>
+                                    <td class="ps-3 text-muted">#@item.BaiLamID</td>
+                                    <td class="fw-bold">@item.HoTen</td>
+                                    <td><span class="badge bg-secondary text-white border-0">@item.DeThiID</span></td>
+                                    <td>@(item.ThoiGianNop.HasValue ? item.ThoiGianNop.Value.ToString("dd/MM/yyyy HH:mm") : "--")</td>
+                                    <td><span class="fw-bold">@diem.ToString("0.00")</span></td>
+                                    <td><span class="badge badge-status @badgeClass border-0">@xepLoai</span></td>
+                                    <td class="text-end pe-3">
+                                        <button class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="openResultModal('@item.BaiLamID')">
+                                            Xem chi tiết <i class="fas fa-arrow-right ms-1"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title fw-bold"><i class="fas fa-clipboard-check me-2"></i>Chi tiết Kết quả</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="text-center mb-4">
+                    <h4 id="mHoTen" class="fw-bold text-dark mb-1">...</h4>
+                    <span class="badge bg-secondary" id="mMaDe">Mã đề: ...</span>
+                    <div class="text-muted small mt-2">Nộp bài lúc: <span id="mNgayNop">--/--/----</span></div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="stat-box border-primary bg-primary-subtle">
+                            <span class="text-primary fw-bold text-uppercase small">Tổng Điểm</span>
+                            <span id="mDiem" class="stat-value text-primary">0.0</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="stat-box border-success bg-success-subtle">
+                            <span class="text-success fw-bold text-uppercase small">Số câu đúng</span>
+                            <span id="mDung" class="stat-value text-success">0</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="stat-box border-danger bg-danger-subtle">
+                            <span class="text-danger fw-bold text-uppercase small">Số câu sai</span>
+                            <span id="mSai" class="stat-value text-danger">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script>
+function openResultModal(id) {
+    $('#mHoTen').text('Đang tải...');
+    $('#mDiem').text('...');
+
+    var myModal = new bootstrap.Modal(document.getElementById('detailModal'));
+    myModal.show();
+
+    $.ajax({
+        url: '@Url.Action("GetTomTatKetQua", "Admin")',
+        type: 'POST',
+        data: { id: id },
+        success: function(res) {
+            if(res.code === 200) {
+                $('#mHoTen').text(res.hoTen);
+                $('#mMaDe').text('Mã đề: ' + res.maDe);
+                $('#mNgayNop').text(res.ngayNop);
+                $('#mDiem').text(res.diem);
+                $('#mDung').text(res.dung);
+                $('#mSai').text(res.sai);
+            } else {
+                alert("Lỗi: " + res.msg);
+            }
+        },
+        error: function() {
+            alert("Lỗi kết nối server!");
+        }
+    });
+}
+    </script>
+}

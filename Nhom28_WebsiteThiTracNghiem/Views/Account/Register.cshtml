@@ -1,0 +1,235 @@
+﻿@{
+    ViewBag.Title = "Đăng ký thành viên - Smart Test";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    :root {
+        --primary-blue: #1e3c72;
+        --secondary-blue: #2a5298;
+        --accent-cyan: #00d2ff;
+        --bg-light: #f4f7fa;
+    }
+
+    .register-wrapper {
+        min-height: calc(100vh - 150px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 50px 0;
+        background-color: var(--bg-light);
+    }
+
+    .register-card {
+        background: #fff;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        border: none;
+        display: flex;
+        flex-direction: row-reverse; /* Đảo ngược so với trang login */
+        width: 100%;
+        max-width: 1100px;
+    }
+
+    /* Cột ảnh bên phải */
+    .register-side-image {
+        background: linear-gradient(225deg, rgba(30, 60, 114, 0.9), rgba(0, 210, 255, 0.7)), url('../../content/anh2.jpg');
+        background-size: cover;
+        background-position: center;
+        width: 45%;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        color: white;
+    }
+
+    /* Cột form bên trái */
+    .register-side-form {
+        width: 55%;
+        padding: 50px;
+        background: #fff;
+    }
+
+    .form-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #4b5563;
+        margin-bottom: 5px;
+    }
+
+    .input-group-text {
+        background-color: #f9fafb;
+        border-right: none;
+        color: #9ca3af;
+    }
+
+    .form-control {
+        background-color: #f9fafb;
+        border-left: none;
+        padding: 10px 15px;
+        font-size: 0.95rem;
+    }
+
+        .form-control:focus {
+            background-color: #fff;
+            box-shadow: none;
+            border-color: #dee2e6;
+        }
+
+    .btn-register {
+        background: linear-gradient(to right, #00d2ff, #1e3c72);
+        border: none;
+        border-radius: 12px;
+        padding: 12px;
+        font-weight: 700;
+        color: white;
+        transition: 0.3s;
+        margin-top: 10px;
+    }
+
+        .btn-register:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 210, 255, 0.3);
+            color: white;
+        }
+
+    .step-indicator {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+
+    .step-dot {
+        height: 6px;
+        width: 40px;
+        border-radius: 10px;
+        background: #e5e7eb;
+    }
+
+        .step-dot.active {
+            background: var(--accent-cyan);
+        }
+
+    @@media (max-width: 991px) {
+        .register-side-image {
+            display: none;
+        }
+
+        .register-side-form {
+            width: 100%;
+            padding: 40px 20px;
+        }
+
+        .register-card {
+            max-width: 550px;
+        }
+    }
+</style>
+
+<div class="container register-wrapper">
+    <div class="register-card">
+
+        <div class="register-side-image text-center text-lg-start">
+            <h2 class="fw-bold mb-4">Gia nhập cộng đồng Smart Test</h2>
+            <div class="mb-4">
+                <div class="d-flex align-items-start mb-3">
+                    <i class="bi bi-patch-check-fill me-3 fs-4 text-warning"></i>
+                    <p class="mb-0">Truy cập hàng ngàn đề thi miễn phí từ các giáo viên uy tín.</p>
+                </div>
+                <div class="d-flex align-items-start mb-3">
+                    <i class="bi bi-patch-check-fill me-3 fs-4 text-warning"></i>
+                    <p class="mb-0">Theo dõi tiến độ học tập và biểu đồ tăng trưởng điểm số.</p>
+                </div>
+                <div class="d-flex align-items-start">
+                    <i class="bi bi-patch-check-fill me-3 fs-4 text-warning"></i>
+                    <p class="mb-0">Nhận thông báo về các kỳ thi thử và tài liệu mới nhất.</p>
+                </div>
+            </div>
+            <div class="mt-auto">
+                <p class="small opacity-75">Bằng cách đăng ký, bạn đồng ý với Điều khoản sử dụng của chúng tôi.</p>
+            </div>
+        </div>
+
+        <div class="register-side-form">
+            <div class="mb-4">
+                <h3 class="fw-bold text-dark mb-1">Tạo tài khoản</h3>
+                <p class="text-muted small">Chỉ mất chưa đầy 1 phút để bắt đầu.</p>
+                <div class="step-indicator">
+                    <div class="step-dot active"></div>
+                    <div class="step-dot"></div>
+                    <div class="step-dot"></div>
+                </div>
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger py-2 small mb-4">
+                    <i class="bi bi-exclamation-circle me-2"></i>@ViewBag.Error
+                </div>
+            }
+
+            <form method="post" action="/Account/Register">
+                @Html.AntiForgeryToken()
+
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label">Họ và tên</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person-vcard"></i></span>
+                            <input type="text" name="HoTen" class="form-control" placeholder="Nguyễn Văn A" required />
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Tên đăng nhập</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-at"></i></span>
+                            <input type="text" name="TenDangNhap" class="form-control" placeholder="username123" required />
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Email</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                            <input type="email" name="Email" class="form-control" placeholder="vidu@gmail.com" required />
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Mật khẩu</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
+                            <input type="password" name="MatKhau" class="form-control" placeholder="••••••••" required />
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Xác nhận lại</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-shield-check"></i></span>
+                            <input type="password" name="XacNhanMatKhau" class="form-control" placeholder="••••••••" required />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-check mb-4 mt-2">
+                    <input type="checkbox" class="form-check-input" id="terms" required>
+                    <label class="form-check-label small text-muted" for="terms">Tôi đồng ý với các chính sách bảo mật dữ liệu.</label>
+                </div>
+
+                <button type="submit" class="btn btn-register w-100 shadow">
+                    TẠO TÀI KHOẢN NGAY <i class="bi bi-check2-circle ms-2"></i>
+                </button>
+
+                <div class="text-center mt-4">
+                    <p class="small text-muted">Đã có tài khoản? <a href="/Account/Login" class="fw-bold text-primary text-decoration-none">Đăng nhập tại đây</a></p>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,231 @@
+﻿@model Nhom28_WebsiteThiTracNghiem.Models.BaoCaoDTO
+
+@{
+    ViewBag.Title = "Báo cáo Thống kê";
+    // Sử dụng Layout chính (chứa các thư viện cơ bản như Bootstrap)
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var dataChart = Model.PhoDiem != null
+                    ? Newtonsoft.Json.JsonConvert.SerializeObject(Model.PhoDiem)
+                    : "[0,0,0,0,0]";
+
+    var listMonHoc = ViewBag.DanhSachMonHoc as IEnumerable<SelectListItem> ?? new List<SelectListItem>();
+}
+
+<style>
+    :root {
+        --sidebar-bg: #0d47a1;
+        --sidebar-active: #1976d2;
+    }
+
+    /* Cấu trúc Flexbox nhưng cho phép cuộn tự nhiên */
+    .wrapper-custom {
+        display: flex;
+        min-height: 100vh; /* Tối thiểu bằng chiều cao màn hình */
+        width: 100%;
+        background-color: #f0f2f5;
+    }
+
+    /* Sidebar cố định chiều rộng nhưng dài theo nội dung */
+    .sidebar-custom {
+        width: 260px;
+        background-color: var(--sidebar-bg);
+        color: white;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    }
+
+    .sidebar-brand {
+        padding: 20px;
+        font-size: 1.4rem;
+        font-weight: 800;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .nav-link-custom {
+        display: flex;
+        align-items: center;
+        padding: 12px 15px;
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        border-radius: 6px;
+        margin: 5px 10px;
+        transition: 0.2s;
+    }
+
+        .nav-link-custom:hover {
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .nav-link-custom.active {
+            background-color: var(--sidebar-active);
+            color: white;
+            font-weight: 700;
+        }
+
+    /* Nội dung chính bên phải - Không sử dụng overflow:hidden */
+    .main-content {
+        flex-grow: 1;
+        padding: 30px;
+        width: 100%; /* Đảm bảo chiếm hết không gian còn lại */
+    }
+
+    /* Các Box thống kê */
+    .stat-card {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 100%;
+    }
+
+    .content-box {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .filter-box {
+        background: white;
+        padding: 15px 20px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+</style>
+
+<div class="wrapper-custom">
+    <nav class="sidebar-custom">
+        <div class="sidebar-brand">
+            <i class="fas fa-shield-alt me-2"></i> SMART TEST
+        </div>
+        <div class="sidebar-menu mt-2">
+            <a href="@Url.Action("TrangChu","Admin")" class="nav-link-custom"><i class="fas fa-home me-3"></i> Dashboard</a>
+            <a href="@Url.Action("QuanLyMonHoc","Admin")" class="nav-link-custom"><i class="fas fa-book me-3"></i> Quản lý Môn học</a>
+            <a href="@Url.Action("DSCauHoiTheoMon","Admin")" class="nav-link-custom"><i class="fas fa-question-circle me-3"></i> Ngân hàng Câu hỏi</a>
+            <a href="@Url.Action("QuanLyDeThi","Admin")" class="nav-link-custom"><i class="fas fa-file-alt me-3"></i> Quản lý Đề thi</a>
+            <a href="@Url.Action("QuanLyLichThi","Admin")" class="nav-link-custom"><i class="fas fa-calendar-check me-3"></i> Kỳ thi / Lịch thi</a>
+            <a href="@Url.Action("QuanLyLopHoc","Admin")" class="nav-link-custom"><i class="fas fa-users me-3"></i> Quản lý Lớp học</a>
+            <a href="@Url.Action("BaoCaoThongKe","Admin")" class="nav-link-custom active"><i class="fas fa-chart-pie me-3"></i> Báo cáo Thống kê</a>
+        </div>
+        <div class="p-3 border-top border-secondary mt-auto">
+            <a href="/Account/Logout" class="nav-link-custom"><i class="fas fa-sign-out-alt me-2"></i> Đăng xuất</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <h3 class="fw-bold text-dark mb-4">Thống kê Hệ thống</h3>
+
+        <div class="filter-box shadow-sm">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-filter text-primary me-2"></i>
+                <span class="fw-bold me-3 text-dark">Lọc số liệu theo môn:</span>
+                @using (Html.BeginForm("BaoCaoThongKe", "Admin", FormMethod.Get, new { id = "filterForm", @class = "d-flex" }))
+                {
+                    @Html.DropDownList("monHocId", listMonHoc, "-- Tất cả môn học --",
+                        new { @class = "form-select border-primary fw-bold text-primary", style = "width: 250px;", onchange = "document.getElementById('filterForm').submit();" })
+                }
+            </div>
+            <div>
+                <span class="badge @(ViewBag.CurrentMon != null ? "bg-primary" : "bg-secondary") fs-6 px-3 py-2">
+                    Đang xem: @(ViewBag.CurrentMon ?? "Toàn hệ thống")
+                </span>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div><h2 class="fw-bold m-0">@Model.TongSoHocSinh</h2><span class="text-muted">Học sinh / Lượt thi</span></div>
+                    <div class="stat-icon bg-primary-subtle text-primary"><i class="fas fa-user-graduate"></i></div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div><h2 class="fw-bold m-0">@Model.TongSoDeThi</h2><span class="text-muted">Số lượng đề thi</span></div>
+                    <div class="stat-icon bg-success-subtle text-success"><i class="fas fa-file-invoice"></i></div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div><h2 class="fw-bold m-0">@Model.TongSoBaiLam</h2><span class="text-muted">Bài làm đã nộp</span></div>
+                    <div class="stat-icon bg-warning-subtle text-warning"><i class="fas fa-pen-nib"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="content-box h-100">
+                    <h5 class="fw-bold mb-4 text-dark"><i class="fas fa-chart-bar me-2 text-primary"></i>Phổ điểm Học sinh</h5>
+                    <div style="height: 350px;"><canvas id="scoreChart"></canvas></div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="content-box h-100">
+                    <h5 class="fw-bold mb-4 text-warning"><i class="fas fa-crown me-2"></i>Top 5 Điểm Cao Nhất</h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover table-custom align-middle">
+                            <thead>
+                                <tr><th>#</th><th>Học sinh</th><th class="text-end">Điểm</th></tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.TopHocSinh != null && Model.TopHocSinh.Any())
+                                {
+                                    int i = 1;
+                                    foreach (var item in Model.TopHocSinh)
+                                    {
+                                        <tr>
+                                            <td><span class="badge rounded-circle bg-light text-dark shadow-sm">@i</span></td>
+                                            <td><div class="fw-bold">@item.HoTen</div><small class="text-muted">Mã Đề: @item.DeThiID</small></td>
+                                            <td class="text-end fw-bold text-primary">@string.Format("{0:0.00}", item.Diem)</td>
+                                        </tr>
+                                        i++;
+                                    }
+                                }
+                                else
+                                {
+                                    <tr><td colspan="3" class="text-center py-4 text-muted">Chưa có dữ liệu.</td></tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        var chartData = @Html.Raw(dataChart);
+        var ctx = document.getElementById('scoreChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Yếu (<5)', 'Trung bình (5-6.5)', 'Khá (6.5-8)', 'Giỏi (8-9)', 'Xuất sắc (>=9)'],
+                datasets: [{
+                    data: chartData,
+                    backgroundColor: ['#ef4444', '#f59e0b', '#3b82f6', '#10b981', '#8b5cf6'],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+            }
+        });
+    </script>
+}

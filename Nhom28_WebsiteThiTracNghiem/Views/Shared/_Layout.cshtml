@@ -1,0 +1,292 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Smart Test</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-blue: #1e3c72;
+            --secondary-blue: #2a5298;
+            --accent-cyan: #00d2ff;
+            --light-bg: #f8fbff;
+            --top-bar-bg: #0f172a; /* Màu tối cho tầng trên */
+        }
+
+        body {
+            background-color: #fcfcfc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* TẦNG 1: TOP BAR */
+        .top-bar {
+            background-color: var(--top-bar-bg);
+            color: rgba(255,255,255,0.8);
+            font-size: 0.85rem;
+            padding: 8px 0;
+        }
+
+            .top-bar a {
+                color: rgba(255,255,255,0.8);
+                text-decoration: none;
+                transition: 0.3s;
+            }
+
+                .top-bar a:hover {
+                    color: var(--accent-cyan);
+                }
+
+        /* TẦNG 2: NAVBAR CHÍNH */
+        .main-header {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.98) !important;
+            padding: 12px 0;
+        }
+
+        .navbar-brand span {
+            color: var(--primary-blue) !important;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            font-size: 1.4rem;
+        }
+
+        .clock-logo {
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-cyan)) !important;
+            box-shadow: 0 4px 10px rgba(30, 60, 114, 0.2);
+        }
+
+        .navbar .nav-link {
+            color: #334155 !important;
+            font-weight: 600;
+            padding: 0.5rem 1rem !important;
+            transition: 0.3s;
+        }
+
+            .navbar .nav-link:hover, .navbar .nav-link.active {
+                color: var(--primary-blue) !important;
+            }
+
+        /* Dropdown & Buttons (Giữ nguyên phong cách cũ) */
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            padding: 10px;
+        }
+
+        .dropdown-item {
+            border-radius: 8px;
+            padding: 8px 15px;
+            font-weight: 500;
+        }
+
+            .dropdown-item:hover {
+                background-color: var(--light-bg);
+                color: var(--primary-blue);
+            }
+
+        .btn-primary-custom {
+            background: var(--primary-blue);
+            color: #fff;
+            border: none;
+            transition: 0.3s;
+        }
+
+            .btn-primary-custom:hover {
+                background: var(--secondary-blue);
+                transform: translateY(-1px);
+                color: #fff;
+            }
+
+        footer {
+            background: #fff;
+            padding: 60px 0 20px;
+            color: #555;
+            border-top: 1px solid #eee;
+        }
+
+        .footer-link:hover {
+            color: var(--primary-blue);
+            transform: translateX(5px);
+        }
+
+        main {
+            min-height: 75vh;
+        }
+
+        a {
+            text-decoration: none !important;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+            a:hover {
+                color: var(--primary-blue) !important;
+            }
+    </style>
+</head>
+
+<body>
+    <header class="main-header sticky-top">
+        <div class="top-bar d-none d-lg-block">
+            <div class="container d-flex justify-content-between align-items-center">
+                <div class="top-info">
+                    <span class="me-3"><i class="bi bi-envelope-at me-2"></i>support@smarttest.com</span>
+                    <span><i class="bi bi-telephone me-2"></i>0123 456 789</span>
+                </div>
+                <div class="top-links d-flex align-items-center">
+                    <a href="/Home/HuongDan" class="me-3">Hướng dẫn</a>
+                    <a href="/Home/LienHe" class="me-3">Liên hệ</a>
+                    <div class="ms-2 ps-3 border-start border-secondary">
+                        <a href="#" class="me-2"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="me-2"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="/Home/Index">
+                    <div class="text-white p-2 rounded-3 me-2 clock-logo">
+                        <i class="bi bi-shield-check fs-5"></i>
+                    </div>
+                    <span>SMART TEST</span>
+                </a>
+
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item"><a class="nav-link" href="/Home/Index">Trang Chủ</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="examDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Thư viện đề thi
+                            </a>
+                            <ul class="dropdown-menu shadow animate slideIn" aria-labelledby="examDropdown">
+                                <li><a class="dropdown-item" href="/Home/DanhSachBaiThi">Tất cả bài thi</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="/Home/DanhSachBaiThi?loai=Hot">Đề thi nổi bật</a></li>
+                                <li><a class="dropdown-item" href="/Home/DanhSachBaiThi?loai=Moi">Đề thi mới nhất</a></li>
+                                <li><a class="dropdown-item" href="/Home/DanhSachBaiThi?loai=MienPhi">Đề thi miễn phí</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item"><a class="nav-link" href="/Home/GioiThieu">Giới Thiệu</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Home/ChinhSach">Chính sách</a></li>
+
+                        @if (Session["NguoiDungID"] == null)
+                        {
+                            <li class="nav-item ms-lg-3">
+                                <a class="btn btn-link text-decoration-none fw-bold text-dark px-3 me-1" href="/Account/Login">Đăng Nhập</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-primary-custom rounded-pill px-4" href="/Account/Register">Tham gia ngay</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item dropdown ms-lg-3">
+                                <a class="nav-link fw-bold text-primary dropdown-toggle d-flex align-items-center" href="#" data-bs-toggle="dropdown">
+                                    <div class="rounded-circle bg-primary text-white me-2 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                                        <i class="bi bi-person fs-6"></i>
+                                    </div>
+                                    @Session["TenHienThi"]
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    @if (Session["VaiTro"]?.ToString() == "Học sinh")
+                                    {
+                                        <li><a class="dropdown-item text-danger fw-bold" href="/SinhVien/Index"><i class="bi bi-speedometer2 me-2"></i>Học sinh</a></li>
+                                    }
+                                    @if (Session["VaiTro"]?.ToString() == "Admin")
+                                    {
+                                        <li><a class="dropdown-item text-danger fw-bold" href="/Admin/TrangChu"><i class="bi bi-speedometer2 me-2"></i>Quản Trị</a></li>
+                                    }
+                                    @*@if (Session["VaiTro"]?.ToString() == "Giaovien")
+        {
+            <li><a class="dropdown-item text-primary" href="/GiaoVien/GiaoVien_TrangChu"><i class="bi bi-easel me-2"></i>Giáo Viên</a></li>
+        }*@
+                                    @if (Session["VaiTro"]?.ToString() == "Giáo viên")
+                                    {
+                                        <li><a class="dropdown-item text-primary" href="/GiaoVien/TrangChu"><i class="bi bi-easel me-2"></i>Giáo Viên</a></li>
+                                    }
+                                    <li><a class="dropdown-item" href="/Account/HoSo"><i class="bi bi-person me-2"></i>Hồ sơ</a></li>
+
+                                    <li><a class="dropdown-item" href="/Account/LichSuThi"><i class="bi bi-clock-history me-2"></i>Lịch sử thi</a></li>
+
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item text-danger" href="/Account/Logout"><i class="bi bi-box-arrow-right me-2"></i>Đăng Xuất</a></li>
+                                </ul>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="clock-logo text-white p-2 rounded-3 me-2" style="width: 40px; height: 40px; display: flex; align-items:center; justify-content:center;">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h5 class="mb-0 fw-bold text-dark">SMART TEST</h5>
+                    </div>
+                    <p class="small text-muted mb-4">Hệ thống thi trắc nghiệm trực tuyến thông minh, cung cấp giải pháp ôn luyện toàn diện cho học sinh và công cụ quản lý chuyên nghiệp cho giáo viên.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-youtube"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6>Khám phá</h6>
+                    <a class="footer-link small" href="/Home/Index">Trang chủ</a><br>
+                    <a class="footer-link small" href="/Home/DanhSachBaiThi">Đề thi mới</a><br>
+                    <a class="footer-link small" href="/Home/GioiThieu">Về chúng tôi</a>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6>Hỗ trợ</h6>
+                    <a class="footer-link small" href="/Home/ChinhSach">Chính sách</a><br>
+                    <a class="footer-link small" href="/Home/HuongDan">Hướng dẫn</a><br>
+                    <a class="footer-link small" href="/Home/LienHe">Liên hệ</a>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h6>Liên hệ</h6>
+                    <p class="small mb-1"><i class="bi bi-geo-alt me-2"></i> 123 Đường ABC, Quận Ninh Kiều, Cần Thơ</p>
+                    <p class="small mb-1"><i class="bi bi-envelope me-2"></i> smarttest@domain.com</p>
+                    <p class="small mb-1"><i class="bi bi-telephone me-2"></i> 0123 456 789</p>
+                </div>
+            </div>
+
+            <div class="copyright text-muted small">
+                &copy; 2025 Smart Test. Thiết kế bởi Nhom28.
+            </div>
+        </div>
+    </footer>
+    @RenderSection("Scripts", required: false)
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

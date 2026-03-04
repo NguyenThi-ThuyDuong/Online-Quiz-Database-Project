@@ -1,0 +1,119 @@
+﻿@model Nhom28_WebsiteThiTracNghiem.Models.NGUOIDUNG
+@{
+    ViewBag.Title = "Hồ sơ cá nhân";
+}
+
+<div class="wrapper d-flex">
+    <!-- Sidebar -->
+    <nav class="sidebar d-flex flex-column">
+        <div class="sidebar-brand p-3 fw-bold fs-5 text-white border-bottom">
+            <i class="fas fa-shield-alt me-2"></i> SMART TEST
+        </div>
+        <div class="sidebar-menu flex-grow-1 mt-3">
+            <a href="@Url.Action("Index","SinhVien")" class="nav-link-custom active"><i class="fas fa-chart-line me-2"></i> Trang chủ</a>
+            <a href="@Url.Action("thongtin","SinhVien")" class="nav-link-custom"><i class="fas fa-user me-2"></i> Hồ sơ</a>
+            <a href="@Url.Action("LichThi","SinhVien")" class="nav-link-custom"><i class="fas fa-calendar-days me-2"></i> Lịch thi</a>
+            <a href="@Url.Action("LichSuThi","SinhVien")" class="nav-link-custom"><i class="fas fa-circle-check me-2"></i> Lịch sử thi</a>
+            <a href="@Url.Action("Logout","Account")" class="nav-link-custom"><i class="fas fa-right-from-bracket me-2"></i> Đăng xuất</a>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="main-content flex-grow-1 p-4">
+        <h3 class="fw-bold mb-4 text-secondary"><i class="fas fa-user me-2 text-primary"></i> Hồ sơ cá nhân</h3>
+
+        <div class="card shadow-sm p-4 card-modern">
+            <table class="table table-borderless mb-0">
+                <tr><th>Họ tên</th><td>@Model.HoTen</td></tr>
+                <tr><th>Tên đăng nhập</th><td>@Model.TenDangNhap</td></tr>
+                <tr><th>Email</th><td>@Model.Email</td></tr>
+                <tr><th>Số điện thoại</th><td>@Model.SoDienThoai</td></tr>
+                <tr><th>Ngày sinh</th><td>@Model.NgaySinh.Value.ToString("dd/MM/yyyy")</td></tr>
+            </table>
+            <a class="btn btn-primary mt-3" href="@Url.Action("EditProfile", "Account")"><i class="fas fa-edit me-1"></i> Chỉnh sửa</a>
+        </div>
+    </main>
+</div>
+
+<style>
+    :root {
+        --sidebar-width: 260px;
+        --sidebar-bg: #0d47a1;
+        --sidebar-active: #1976d2;
+        --bg-light: #f0f2f5;
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background-color: var(--bg-light);
+    }
+
+    .wrapper {
+        display: flex;
+        min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: var(--sidebar-width);
+        background-color: var(--sidebar-bg);
+        color: white;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .nav-link-custom {
+        display: flex;
+        align-items: center;
+        padding: 12px 20px;
+        color: rgba(255,255,255,0.85);
+        text-decoration: none;
+        border-radius: 6px;
+        margin: 5px 10px;
+        transition: 0.2s;
+    }
+
+        .nav-link-custom:hover {
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .nav-link-custom.active {
+            background-color: var(--sidebar-active);
+            font-weight: 700;
+            color: white;
+        }
+
+    /* Main content */
+    .main-content {
+        padding: 30px;
+        flex-grow: 1;
+    }
+
+    /* Card hiện đại */
+    .card-modern {
+        border-radius: 16px;
+        background: #ffffff;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+        .card-modern:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+
+    .table th {
+        width: 150px;
+        font-weight: 600;
+        color: #333;
+    }
+</style>
+
+<script>
+    // Toggle sidebar nếu muốn
+    function toggleSidebar() {
+        document.querySelector('.sidebar').classList.toggle('collapsed');
+    }
+</script>

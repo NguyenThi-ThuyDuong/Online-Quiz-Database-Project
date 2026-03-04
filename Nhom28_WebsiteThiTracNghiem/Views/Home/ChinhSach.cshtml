@@ -1,0 +1,422 @@
+﻿@{
+    ViewBag.Title = "Chính sách & Điều khoản - Smart Test";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    :root {
+        --primary-blue: #1e3c72;
+        --accent-cyan: #00d2ff;
+        --soft-bg: #f4f7fa;
+    }
+
+    .policy-container {
+        background: #fff;
+        border-radius: 24px;
+        overflow: hidden;
+        border: 1px solid #edf2f7;
+    }
+
+    /* Side Navigation */
+    .policy-nav {
+        background: #f8fbff;
+        border-right: 1px solid #edf2f7;
+        padding: 2rem 1.5rem;
+    }
+
+    .nav-link-policy {
+        display: flex;
+        align-items: center;
+        padding: 12px 15px;
+        color: #64748b;
+        text-decoration: none;
+        border-radius: 12px;
+        margin-bottom: 8px;
+        transition: all 0.3s ease;
+        font-weight: 500;
+    }
+
+        .nav-link-policy i {
+            font-size: 1.2rem;
+            margin-right: 12px;
+        }
+
+        .nav-link-policy:hover {
+            background: rgba(30, 60, 114, 0.05);
+            color: var(--primary-blue);
+        }
+
+        .nav-link-policy.active {
+            background: var(--primary-blue);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(30, 60, 114, 0.2);
+        }
+
+    /* Content Area */
+    .policy-content {
+        padding: 3rem;
+        max-height: 800px;
+        overflow-y: auto;
+    }
+
+    .policy-section {
+        margin-bottom: 3rem;
+        scroll-margin-top: 2rem;
+    }
+
+    .section-title {
+        color: var(--primary-blue);
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 1.5rem;
+    }
+
+        .section-title i {
+            color: var(--accent-cyan);
+        }
+
+    .policy-text {
+        color: #475569;
+        line-height: 1.8;
+    }
+
+    .policy-card-info {
+        background: #f0f9ff;
+        border-left: 4px solid var(--accent-cyan);
+        padding: 1.5rem;
+        border-radius: 0 12px 12px 0;
+        margin-top: 1rem;
+    }
+
+    /* Custom Scrollbar */
+    .policy-content::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .policy-content::-webkit-scrollbar-thumb {
+        background: #e2e8f0;
+        border-radius: 10px;
+    }
+    /* Content Area - Cho phép scroll mượt */
+    .policy-content {
+        padding: 3rem;
+        height: 700px;
+        overflow-y: auto;
+        scroll-behavior: smooth; /* Cuộn mượt khi nhấn menu */
+    }
+
+    .policy-section {
+        /* Tăng khoảng cách cực đại để các phần cách xa nhau */
+        margin-bottom: 35rem;
+        padding-top: 2rem;
+        /* Hiệu ứng ẩn mặc định */
+        opacity: 0.1;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out;
+    }
+
+        /* Khi section được kích hoạt (nhấn vào hoặc cuộn đến) */
+        .policy-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    /* Sidebar Navigation - Đảm bảo menu luôn cố định */
+    .policy-nav nav {
+        position: sticky;
+        top: 20px;
+    }
+
+    /* Loại bỏ màu xanh mặc định của thẻ a trong toàn trang chính sách */
+    .policy-container a {
+        text-decoration: none !important;
+        color: inherit;
+    }
+</style>
+
+<div class="container py-5">
+
+    <div class="row mb-5 justify-content-center text-center">
+
+        <div class="col-lg-8">
+
+            <span class="badge rounded-pill px-3 py-2 mb-3" style="background: rgba(30, 60, 114, 0.1); color: var(--primary-blue)">Smart Test Legal</span>
+
+            <h1 class="fw-bold text-dark">Chính sách & Điều khoản</h1>
+
+            <p class="text-muted">Chúng tôi cam kết bảo vệ quyền lợi và dữ liệu cá nhân của bạn một cách minh bạch nhất.</p>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="policy-container shadow-lg">
+
+        <div class="row g-0">
+
+            <div class="col-lg-3 d-none d-lg-block policy-nav">
+
+                <nav class="sticky-top" style="top: 100px;">
+
+                    <a href="#thu-thap" class="nav-link-policy active">
+
+                        <i class="bi bi-info-circle"></i> Thu thập dữ liệu
+
+                    </a>
+
+                    <a href="#bao-mat" class="nav-link-policy">
+
+                        <i class="bi bi-shield-lock"></i> Bảo mật tài khoản
+
+                    </a>
+
+                    <a href="#quyen-han" class="nav-link-policy">
+
+                        <i class="bi bi-person-check"></i> Quyền & Trách nhiệm
+
+                    </a>
+
+                    <a href="#dieu-khoan" class="nav-link-policy">
+
+                        <i class="bi bi-journal-text"></i> Điều khoản chung
+
+                    </a>
+
+                    <a href="#lien-he" class="nav-link-policy">
+
+                        <i class="bi bi-headset"></i> Liên hệ hỗ trợ
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+
+
+            <div class="col-lg-9 policy-content">
+
+
+
+                <div id="thu-thap" class="policy-section">
+
+                    <h3 class="section-title"><i class="bi bi-1-circle-fill"></i> Thu thập & Sử dụng thông tin</h3>
+
+                    <div class="policy-text">
+
+                        <p>Smart Test thu thập các thông tin cơ bản để cung cấp dịch vụ thi trắc nghiệm bao gồm: Họ tên, Email, và thông tin trường/lớp (nếu có). Chúng tôi sử dụng thông tin này để:</p>
+
+                        <ul>
+
+                            <li>Xác thực danh tính người dùng khi tham gia thi.</li>
+
+                            <li>Gửi kết quả bài thi và lịch sử luyện tập qua email cá nhân.</li>
+
+                            <li>Cải thiện trải nghiệm người dùng dựa trên phản hồi thực tế.</li>
+
+                        </ul>
+
+                        <div class="policy-card-info">
+
+                            <strong>Cam kết:</strong> Chúng tôi tuyệt đối không bán hoặc chia sẻ dữ liệu cá nhân của bạn cho bất kỳ bên quảng cáo thứ ba nào.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div id="bao-mat" class="policy-section">
+
+                    <h3 class="section-title"><i class="bi bi-2-circle-fill"></i> Bảo mật tài khoản</h3>
+
+                    <div class="policy-text">
+
+                        <p>An toàn thông tin của bạn là ưu tiên hàng đầu của chúng tôi:</p>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+
+                                <div class="p-3 border rounded-3 bg-light">
+
+                                    <h6 class="fw-bold"><i class="bi bi-key me-2"></i>Mật khẩu</h6>
+
+                                    <p class="small mb-0 text-muted">Mật khẩu của bạn được mã hóa một chiều (hashing) trước khi lưu vào cơ sở dữ liệu.</p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <div class="p-3 border rounded-3 bg-light">
+
+                                    <h6 class="fw-bold"><i class="bi bi-clock-history me-2"></i>Phiên làm việc</h6>
+
+                                    <p class="small mb-0 text-muted">Hệ thống sẽ tự động đăng xuất sau một khoảng thời gian dài không hoạt động.</p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div id="quyen-han" class="policy-section">
+
+                    <h3 class="section-title"><i class="bi bi-3-circle-fill"></i> Quyền & Trách nhiệm của người dùng</h3>
+
+                    <div class="policy-text">
+
+                        <p>Khi tham gia hệ thống, bạn đồng ý tuân thủ các quy tắc sau:</p>
+
+                        <ul class="list-group list-group-flush mb-3">
+
+                            <li class="list-group-item border-0 ps-0"><i class="bi bi-check2 text-success me-2"></i> Cung cấp thông tin chính xác khi đăng ký tài khoản.</li>
+
+                            <li class="list-group-item border-0 ps-0"><i class="bi bi-x-circle text-danger me-2"></i> Không sử dụng phần mềm can thiệp vào kết quả thi.</li>
+
+                            <li class="list-group-item border-0 ps-0"><i class="bi bi-x-circle text-danger me-2"></i> Không sao chép trái phép nội dung đề thi của các giáo viên.</li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+
+
+                <div id="dieu-khoan" class="policy-section">
+
+                    <h3 class="section-title"><i class="bi bi-4-circle-fill"></i> Điều khoản thay đổi</h3>
+
+                    <div class="policy-text">
+
+                        <p>Smart Test có quyền cập nhật các điều khoản này để phù hợp với quy định pháp luật hiện hành. Mọi thay đổi lớn sẽ được thông báo trực tiếp trên trang chủ hoặc qua Email bạn đã đăng ký.</p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div id="lien-he" class="policy-section">
+
+                    <div class="text-center p-5 border rounded-4 bg-light">
+
+                        <i class="bi bi-envelope-heart fs-1 text-primary mb-3 d-block"></i>
+
+                        <h4 class="fw-bold">Bạn cần hỗ trợ thêm?</h4>
+
+                        <p class="text-muted">Đội ngũ pháp lý và hỗ trợ kỹ thuật luôn sẵn sàng giải đáp.</p>
+
+                        <a href="mailto:support@smarttest.com" class="btn btn-primary-custom rounded-pill px-4">
+
+                            Gửi Email cho chúng tôi
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="text-center text-muted small mt-5">
+
+                    Cập nhật lần cuối: Ngày 12 tháng 12 năm 2025
+
+                </div>
+
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Tìm khung nội dung bên phải (cột có class policy-content)
+        const container = document.querySelector('.policy-content');
+        const sections = document.querySelectorAll('.policy-section');
+        const navLinks = document.querySelectorAll('.nav-link-policy');
+
+        // Gán ID cho container nếu chưa có để Observer hoạt động chính xác
+        if (container && !container.id) {
+            container.id = 'scroll-container-auto';
+        }
+
+        // 1. Xử lý sự kiện Click Menu
+        navLinks.forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                // Lấy ID từ thuộc tính href (ví dụ: "#thu-thap")
+                const targetId = this.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+
+                if (targetSection && container) {
+                    // Tính toán vị trí cuộn bên trong khung
+                    const topPos = targetSection.offsetTop - container.offsetTop;
+
+                    container.scrollTo({
+                        top: topPos,
+                        behavior: 'smooth'
+                    });
+
+                    // Cập nhật class Active ngay lập tức khi click
+                    navLinks.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // 2. Xử lý hiệu ứng hiện hình & Active khi cuộn chuột (Scroll Spy)
+        const observerOptions = {
+            root: container,
+            threshold: 0.2, // Kích hoạt khi thấy 20% nội dung
+            rootMargin: "0px 0px -50% 0px" // Giúp nhận diện mục đang đọc ở nửa trên khung hình
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Hiệu ứng hiện hình (opacity 1)
+                    entry.target.classList.add('is-visible');
+
+                    // Tự động đổi màu Menu bên trái khi cuộn đến phần đó
+                    const id = entry.target.getAttribute('id');
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + id) {
+                            link.classList.add('active');
+                        }
+                    });
+                } else {
+                    // Mờ đi khi cuộn qua khỏi (tùy chọn, nếu muốn luôn hiện thì xóa dòng này)
+                    entry.target.classList.remove('is-visible');
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+    });
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />

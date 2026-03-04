@@ -1,0 +1,260 @@
+﻿@model IEnumerable<Nhom28_WebsiteThiTracNghiem.Models.DeThiDTO>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var giaoVienTen = Session["TenHienThi"] ?? "Giáo viên";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý Đề thi</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --primary-navy: #0F3D82;
+            --bg-light: #F8F9FA;
+            --header-gradient: linear-gradient(to right, #0F3D82, #2679FF);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-light);
+        }
+
+        .wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--primary-navy);
+            color: white;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-brand {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            color: var(--primary-navy);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 0;
+            flex-grow: 1;
+        }
+
+            .sidebar-menu a {
+                color: white;
+                text-decoration: none;
+                display: block;
+                padding: 12px 20px;
+                border-radius: 8px;
+                margin: 4px 10px;
+                transition: 0.2s;
+            }
+
+                .sidebar-menu a:hover, .sidebar-menu a.active {
+                    background-color: #0d6efd;
+                }
+        .main {
+            padding: 30px;
+        }
+
+        .table-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .badge-subject {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .btn-action {
+            border: 1px solid #0d6efd;
+            color: #0d6efd;
+            padding: 5px 10px;
+            border-radius: 5px;
+            background: white;
+            margin-right: 5px;
+        }
+
+            .btn-action:hover {
+                background: #0d6efd;
+                color: white;
+            }
+    </style>
+</head>
+
+<body>
+    <div class="d-flex">
+
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-brand">
+                <a href="@Url.Action("Index","Home")" class="text-decoration-none text-dark">
+                    <i class="fas fa-shield-alt me-2"></i> SMART TEST
+                </a>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="@Url.Action("TrangChu","GiaoVien")"><i class="fas fa-chart-line me-2"></i>Tổng quan</a></li>
+                <li><a href="@Url.Action("DSCauHoiTheoMon","GiaoVien")"> <i class="fas fa-pencil-alt me-2"></i>Ngân hàng câu hỏi</a></li>
+                <li><a href="@Url.Action("QuanLyDeThi","GiaoVien")" class="active"><i class="fas fa-file-signature me-2"></i>Quản lý đề thi</a></li>
+                <li> <a href="@Url.Action("QuanLyLichThi","GiaoVien")" ><i class="fas fa-calendar-alt me-2"></i> Quản lý Lịch Thi</a></li>
+                <li>
+                    <a href="@Url.Action("QuanLyKetQuaSinhVien","GiaoVien")">
+                        <i class="fas fa-user-check me-2"></i>Kết quả sinh viên
+                    </a>
+                </li>
+            </ul>
+            <div class="p-3 border-top border-secondary mt-auto">
+                <a href="@Url.Action("Logout","Account")" class="text-white text-decoration-none d-flex align-items-center">
+                    <i class="fas fa-sign-out-alt me-2"></i> Đăng xuất
+                </a>
+            </div>
+        </nav>
+
+        <!-- MAIN -->
+        <div class="flex-grow-1 main">
+
+            <!-- THÔNG BÁO -->
+            @if (TempData["ThongBao"] != null)
+            {
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle me-2"></i>@TempData["ThongBao"]
+                </div>
+            }
+
+            @if (TempData["Loi"] != null)
+            {
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-triangle me-2"></i>@TempData["Loi"]
+                </div>
+            }
+
+            <!-- HEADER -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <small class="text-muted">Giáo viên: <b>@giaoVienTen</b></small>
+                    <h4 class="fw-bold mt-1">Kho đề thi của tôi</h4>
+                </div>
+
+                <a href="@Url.Action("TaoDeThi","GiaoVien")"
+                   class="btn btn-primary fw-bold">
+                    <i class="fas fa-plus me-2"></i>Tạo đề thủ công
+                </a>
+            </div>
+
+            <!-- TABLE -->
+            <div class="table-card">
+                <h5 class="fw-bold text-primary mb-3">
+                    <i class="fas fa-list me-2"></i>Danh sách đề thi
+                </h5>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Mã đề</th>
+                                <th>Tên đề</th>
+                                <th>Môn học</th>
+                                <th>Người tạo</th>
+                                <th>Thời gian</th>
+                                <th>Ngày tạo</th>
+                                <th width="140">Thao tác</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td class="fw-bold">@item.DeThiID</td>
+
+                                        <td>
+                                            <div class="fw-bold">@item.TenDe</div>
+                                            <small class="text-muted">
+                                                @item.TongSoCau câu hỏi
+                                            </small>
+                                        </td>
+
+                                        <td>
+                                            <span class="badge-subject">
+                                                @item.TenMonHoc
+                                            </span>
+                                        </td>
+
+                                        <td>@item.NguoiTao</td>
+
+                                        <td>
+                                            <i class="far fa-clock me-1"></i>
+                                            @item.ThoiGian phút
+                                        </td>
+
+                                        <td>
+                                            @(item.NgayTao.HasValue
+                                            ? item.NgayTao.Value.ToString("dd/MM/yyyy")
+                                            : "--")
+                                        </td>
+
+                                        <!-- ACTION -->
+                                        <td>
+                                            <a class="btn-action"
+                                               href="@Url.Action("ChiTietDeThi","GiaoVien", new { id = item.DeThiID })"
+                                               title="Xem chi tiết">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+
+                                            <a class="btn-action text-danger"
+                                               href="@Url.Action("XoaDeThi","GiaoVien", new { id = item.DeThiID })"
+                                               onclick="return confirm('Bạn chắc chắn muốn xóa đề thi này?');"
+                                               title="Xóa đề">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted py-4">
+                                        <i class="fas fa-folder-open fa-2x mb-2"></i><br />
+                                        Bạn chưa tạo đề thi nào
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

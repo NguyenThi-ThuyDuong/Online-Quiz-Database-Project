@@ -1,0 +1,334 @@
+﻿@model IEnumerable<Nhom28_WebsiteThiTracNghiem.Models.CauHoiDTO>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var danhSachMon = ViewBag.DanhSachMon as List<Nhom28_WebsiteThiTracNghiem.Models.MONHOC>;
+    var monHienTai = ViewBag.TenMonHienTai as string;
+}
+
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý Đề thi</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --primary-navy: #0F3D82;
+            --bg-light: #F8F9FA;
+            --header-gradient: linear-gradient(to right, #0F3D82, #2679FF);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-light);
+        }
+
+        .wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--primary-navy);
+            color: white;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-brand {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            color: var(--primary-navy);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 0;
+            flex-grow: 1;
+        }
+
+            .sidebar-menu a {
+                color: white;
+                text-decoration: none;
+                display: block;
+                padding: 12px 20px;
+                border-radius: 8px;
+                margin: 4px 10px;
+                transition: 0.2s;
+            }
+
+                .sidebar-menu a:hover, .sidebar-menu a.active {
+                    background-color: #0d6efd;
+                }
+
+        .main {
+            padding: 30px;
+        }
+
+        .table-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .badge-subject {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .btn-action {
+            border: 1px solid #0d6efd;
+            color: #0d6efd;
+            padding: 5px 10px;
+            border-radius: 5px;
+            background: white;
+            margin-right: 5px;
+        }
+
+            .btn-action:hover {
+                background: #0d6efd;
+                color: white;
+            }
+    </style>
+</head>
+
+<body>
+    <div class="d-flex">
+
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-brand">
+                <a href="@Url.Action("Index","Home")" class="text-decoration-none text-dark">
+                    <i class="fas fa-shield-alt me-2"></i> SMART TEST
+                </a>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="@Url.Action("TrangChu","GiaoVien")"><i class="fas fa-chart-line me-2"></i>Tổng quan</a></li>
+                <li><a href="@Url.Action("DSCauHoiTheoMon","GiaoVien")"> <i class="fas fa-pencil-alt me-2"></i>Ngân hàng câu hỏi</a></li>
+                <li><a href="@Url.Action("QuanLyDeThi","GiaoVien")" class="active"><i class="fas fa-file-signature me-2"></i>Quản lý đề thi</a></li>
+                <li> <a href="@Url.Action("QuanLyLichThi","GiaoVien")"><i class="fas fa-calendar-alt me-2"></i> Quản lý Lịch Thi</a></li>
+                <li>
+                    <a href="@Url.Action("QuanLyKetQuaSinhVien","GiaoVien")">
+                        <i class="fas fa-user-check me-2"></i>Kết quả sinh viên
+                    </a>
+                </li>
+            </ul>
+            <div class="p-3 border-top border-secondary mt-auto">
+                <a href="@Url.Action("Logout","Account")" class="text-white text-decoration-none d-flex align-items-center">
+                    <i class="fas fa-sign-out-alt me-2"></i> Đăng xuất
+                </a>
+            </div>
+        </nav>
+
+        <!-- MAIN -->
+        <div class="flex-grow-1 main">
+
+            <main class="main-content">
+
+                @if (TempData["ThongBao"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                        <i class="fas fa-check-circle me-2"></i> @TempData["ThongBao"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                @if (TempData["Loi"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                        <i class="fas fa-exclamation-triangle me-2"></i> @TempData["Loi"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                <div class="main-content">
+
+                    <div class="admin-header">
+                        <h5 class="m-0 fw-bold text-secondary">Ngân hàng Câu hỏi</h5>
+                        <div class="d-flex align-items-center gap-3">
+
+                        </div>
+                    </div>
+
+                    <div class="card card-custom p-3 mb-4">
+                        <div class="row g-3 align-items-center">
+                            <div class="col-md-5">
+                                <form action="@Url.Action("DSCauHoiTheoMon", "GiaoVien")" method="get" id="filterForm">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white fw-bold text-primary">Môn học:</span>
+                                        <select class="form-select" name="tenMon" onchange="document.getElementById('filterForm').submit();">
+                                            @if (danhSachMon != null)
+                                            {
+                                                foreach (var item in danhSachMon)
+                                                {
+                                                    var selected = item.TenMonHoc == monHienTai ? "selected" : "";
+                                                    <option value="@item.TenMonHoc" @selected>@item.TenMonHoc</option>
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="col-md-7 text-md-end">
+                                <button class="btn btn-primary fw-bold px-4" data-bs-toggle="modal" data-bs-target="#createModal">
+                                    <i class="fas fa-plus-circle me-2"></i> Tạo câu hỏi mới
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                // Logic màu sắc badge độ khó
+                                string badgeClass = "badge-tb";
+                                if (item.DoKho == "Dễ") { badgeClass = "badge-de"; }
+                                else if (item.DoKho == "Khó") { badgeClass = "badge-kho"; }
+
+                                <div class="col-12">
+                                    <div class="card card-custom p-3 border-start border-4 border-primary">
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <div>
+                                                <span class="badge bg-primary me-2">@item.TenMonHoc</span>
+                                                <span class="badge @badgeClass text-dark">@item.DoKho</span>
+                                            </div>
+                                            <div class="text-muted small">ID: <b>@item.CauHoiID</b></div>
+                                        </div>
+
+                                        <h6 class="fw-bold mb-3" style="color: #333; line-height: 1.5;">
+                                            @Html.Raw(item.NoiDung)
+                                        </h6>
+
+                                        <div class="d-flex justify-content-between align-items-center pt-2 border-top mt-2">
+                                            <div class="text-muted small">
+                                                <i class="fas fa-user-edit me-1"></i> Người tạo: <b>@item.NguoiTao</b>
+                                            </div>
+                                            <div>
+                                                <a href="@Url.Action("XemChiTiet","GiaoVien",new { id = item.CauHoiID })"> <button type="button" class="btn btn-sm btn-light text-primary fw-bold me-1">Xem chi tiết</button></a>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="col-12 text-center py-5">
+                                <img src="https://cdn-icons-png.flaticon.com/512/7486/7486747.png" width="100" class="mb-3 opacity-50">
+                                <h5 class="text-muted">Chưa có câu hỏi nào thuộc môn này!</h5>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="modal fade" id="createModal" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-lg modal-dialog-centered">
+                        <div class="modal-content border-0 shadow-lg">
+                            <div class="modal-header bg-primary text-white">
+                                <h5 class="modal-title fw-bold"><i class="fas fa-pen-nib me-2"></i> Soạn thảo câu hỏi</h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                            </div>
+
+                            <form action="@Url.Action("TaoCauHoi","GiaoVien")" method="post">
+                                <div class="modal-body bg-light">
+                                    <div class="card p-3 border-0 mb-3">
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label class="form-label fw-bold text-navy">Môn học</label>
+                                                <select class="form-select" name="MonHocID" required>
+                                                    @if (danhSachMon != null)
+                                                    {
+                                                        foreach (var item in danhSachMon)
+                                                        {
+                                                            <option value="@item.MonHocID">@item.TenMonHoc</option>
+                                                        }
+                                                    }
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label fw-bold text-navy">Độ khó</label>
+                                                <select class="form-select" name="DoKho">
+                                                    <option value="Dễ">Dễ</option>
+                                                    <option value="Trung bình" selected>Trung bình</option>
+                                                    <option value="Khó">Khó</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label fw-bold text-navy">Nội dung câu hỏi</label>
+                                                <textarea class="form-control" name="NoiDung" rows="3" placeholder="Nhập nội dung câu hỏi..." required></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="card p-3 border-0">
+                                        <label class="form-label fw-bold text-navy mb-3">Nhập đáp án & Chọn đáp án đúng</label>
+
+                                        <div class="input-group mb-2">
+                                            <div class="input-group-text bg-white">
+                                                <input class="form-check-input mt-0" type="radio" name="DapAnDungIndex" value="1" required checked>
+                                            </div>
+                                            <span class="input-group-text fw-bold">A</span>
+                                            <input type="text" class="form-control" name="DA1" placeholder="Nhập đáp án A..." required>
+                                        </div>
+
+                                        <div class="input-group mb-2">
+                                            <div class="input-group-text bg-white">
+                                                <input class="form-check-input mt-0" type="radio" name="DapAnDungIndex" value="2" required>
+                                            </div>
+                                            <span class="input-group-text fw-bold">B</span>
+                                            <input type="text" class="form-control" name="DA2" placeholder="Nhập đáp án B..." required>
+                                        </div>
+
+                                        <div class="input-group mb-2">
+                                            <div class="input-group-text bg-white">
+                                                <input class="form-check-input mt-0" type="radio" name="DapAnDungIndex" value="3" required>
+                                            </div>
+                                            <span class="input-group-text fw-bold">C</span>
+                                            <input type="text" class="form-control" name="DA3" placeholder="Nhập đáp án C..." required>
+                                        </div>
+
+                                        <div class="input-group mb-2">
+                                            <div class="input-group-text bg-white">
+                                                <input class="form-check-input mt-0" type="radio" name="DapAnDungIndex" value="4" required>
+                                            </div>
+                                            <span class="input-group-text fw-bold">D</span>
+                                            <input type="text" class="form-control" name="DA4" placeholder="Nhập đáp án D..." required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modal-footer bg-white">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy bỏ</button>
+                                    <button type="submit" class="btn btn-primary fw-bold px-4">Lưu câu hỏi</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

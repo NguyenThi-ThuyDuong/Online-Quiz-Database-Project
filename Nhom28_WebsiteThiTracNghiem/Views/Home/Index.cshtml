@@ -1,0 +1,309 @@
+﻿@using Nhom28_WebsiteThiTracNghiem.ViewModels
+@model IEnumerable<DeThiViewModel>
+
+@{
+    ViewBag.Title = "Trang chủ - Smart Test";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* 1. KHAI BÁO BIẾN MÀU & STYLE CHUNG */
+    :root {
+        --primary-color: #1e3c72;
+        --secondary-color: #2a5298;
+        --accent-color: #00d2ff;
+        --text-dark: #2d3436;
+        --bg-light: #f8f9fa;
+        --card-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    body {
+        background-color: var(--bg-light);
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* 2. HERO SECTION - Tối ưu không gian để không bị đè */
+    .hero-container {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        border-radius: 30px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(30, 60, 114, 0.15);
+        /* Padding bottom lớn (7rem) để tạo "đất" cho thanh lọc nổi lên */
+        padding: 5rem 3rem 7rem 3rem !important;
+        margin-top: 1.5rem;
+    }
+
+    .hero-pattern {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+        background-size: 32px 32px;
+        opacity: 0.5;
+    }
+
+    /* 3. FILTER BAR - Hiệu ứng Floating chuyên nghiệp */
+    .filter-wrapper {
+        position: relative;
+        z-index: 9;
+        margin-top: -3.5rem; /* Kéo lên vừa phải */
+        padding: 0 1rem;
+    }
+
+    .filter-bar {
+        background-color: #e3f2fd;
+        border-radius: 20px;
+        border: 1px solid rgba(255,255,255,0.8);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        padding: 1.25rem !important;
+        transition: transform 0.3s ease;
+    }
+
+        .filter-bar:focus-within {
+            transform: scale(1.01);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .filter-bar .form-control,
+        .filter-bar .form-select {
+            height: 50px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            background-color: #f9f9f9;
+            font-size: 0.95rem;
+        }
+
+            .filter-bar .form-control:focus,
+            .filter-bar .form-select:focus {
+                background-color: #fff;
+                border-color: var(--accent-color);
+                box-shadow: none;
+            }
+
+    /* 4. EXAM CARDS */
+    .exam-card {
+        border-radius: 20px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        background: #fff;
+        border: none;
+        overflow: hidden;
+    }
+
+        .exam-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1) !important;
+        }
+
+    .exam-badge {
+        background: rgba(30, 60, 114, 0.08);
+        color: var(--primary-color);
+        font-weight: 600;
+        padding: 6px 14px;
+        border-radius: 10px;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+    }
+
+    .btn-exam {
+        background: var(--primary-color);
+        color: white;
+        border-radius: 12px;
+        padding: 12px;
+        font-weight: 600;
+        transition: 0.3s;
+        border: none;
+    }
+
+        .btn-exam:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 210, 255, 0.3);
+        }
+
+    /* 5. FEATURE CARDS */
+    .feature-card {
+        border-radius: 25px;
+        transition: 0.3s ease;
+        background: white;
+        border: 1px solid #f0f0f0;
+    }
+
+        .feature-card:hover {
+            background: var(--primary-color);
+            transform: scale(1.03);
+        }
+
+            .feature-card:hover h5,
+            .feature-card:hover p,
+            .feature-card:hover .bi {
+                color: white !important;
+            }
+
+    .icon-box {
+        width: 65px;
+        height: 65px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        background: #f0f7ff;
+        transition: 0.3s;
+    }
+
+    .feature-card:hover .icon-box {
+        background: rgba(255,255,255,0.15);
+    }
+</style>
+
+<div class="container">
+    <section class="hero-container text-white">
+        <div class="hero-pattern"></div>
+        <div class="row position-relative" style="z-index: 2;">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-3">
+                    Chinh phục tri thức <br />
+                    <span style="color: var(--accent-color)">cùng Smart Test</span>
+                </h1>
+                <p class="lead mb-4 opacity-75">
+                    Hệ thống thi trắc nghiệm trực tuyến hiện đại, giúp bạn ôn tập
+                    và đánh giá năng lực một cách khách quan nhất.
+                </p>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="#danh-sach-de" class="btn btn-light px-4 py-2 fw-bold rounded-pill shadow-sm">Khám phá ngay</a>
+                    <div class="vr opacity-50 d-none d-md-block" style="height: 30px;"></div>
+                    <span class="small opacity-75 d-none d-md-inline">
+                        <i class="bi bi-shield-check me-1 text-accent"></i> Đã xác thực 100% đề thi
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="row justify-content-center filter-wrapper p-5 m-3">
+        <div class="col-11 col-xl-10">
+            <div class="filter-bar">
+                <form method="get" action="@Url.Action("Index")" class="row g-3 align-items-end">
+                    <div class="col-md-5">
+                        <label class="form-label small fw-bold text-muted ms-2"><i class="bi bi-search me-1"></i> Tìm kiếm</label>
+                        <input type="text" name="searchString" class="form-control shadow-none" placeholder="Nhập tên đề thi bạn cần tìm..." value="@ViewBag.CurrentFilter" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small fw-bold text-muted ms-2"><i class="bi bi-tag me-1"></i> Môn học</label>
+                        <select name="monHocId" class="form-select shadow-none">
+                            <option value="">Tất cả các môn học</option>
+                            @foreach (var mon in ViewBag.MonHocList)
+                            {
+                                <option value="@mon.MonHocID" @(ViewBag.CurrentMonHoc == mon.MonHocID.ToString() ? "selected" : "")>@mon.TenMonHoc</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <button type="submit" class="btn btn-exam w-100 shadow-sm d-flex align-items-center justify-content-center">
+                            <i class="bi bi-funnel-fill me-2"></i> Lọc đề thi
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container py-5 mt-3" id="danh-sach-de">
+    <div class="d-flex justify-content-between align-items-end mb-4 px-2">
+        <div>
+            <span class="badge bg-primary mb-2 px-3 py-2 rounded-pill opacity-75">Hot Exam</span>
+            <h2 class="fw-bold m-0 text-dark">Danh sách đề thi nổi bật</h2>
+        </div>
+        <a href="@Url.Action("Index", new { all = true })" class="text-primary text-decoration-none fw-bold small transition-all hover-underline">
+            Xem tất cả <i class="bi bi-chevron-right ms-1"></i>
+        </a>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+        @if (!Model.Any())
+        {
+            <div class="col-12 text-center py-5">
+                <div class="mb-3"><i class="bi bi-clipboard-x display-1 text-muted"></i></div>
+                <h5 class="text-muted">Rất tiếc, chúng tôi không tìm thấy đề thi nào!</h5>
+                <p class="small text-muted">Hãy thử thay đổi từ khóa hoặc bộ lọc môn học.</p>
+            </div>
+        }
+        else
+        {
+            foreach (var deThi in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 exam-card shadow-sm p-3">
+                        <div class="card-body d-flex flex-column p-2">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="exam-badge">@deThi.TenMon</span>
+                                <div class="btn btn-light btn-sm rounded-circle"><i class="bi bi-bookmark"></i></div>
+                            </div>
+
+                            <h5 class="fw-bold mb-3 text-dark lh-base" style="min-height: 3.5rem;">@deThi.TenDeThi</h5>
+
+                            <div class="d-flex align-items-center gap-3 text-muted small mb-4 bg-light p-2 rounded-3">
+                                <span title="Số câu hỏi"><i class="bi bi-question-circle-fill text-primary me-1"></i> @deThi.SoLuongCauHoi câu</span>
+                                <span title="Thời gian làm bài"><i class="bi bi-stopwatch-fill text-danger me-1"></i> 45 phút</span>
+                            </div>
+                            @*cai nay can chinh*@
+                            <div class="mt-auto">
+                                <a href="@Url.Action("LamBai", "SinhVien", new { id = deThi.DeThiID })" class="btn btn-exam w-100 stretched-link">
+                                    Bắt đầu làm bài
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+<section class="bg-white py-5 mt-4 shadow-sm border-top">
+    <div class="container px-4">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Học tập hiệu quả hơn</h2>
+            <p class="text-muted mx-auto" style="max-width: 600px;">
+                Smart Test cung cấp lộ trình ôn luyện thông minh, giúp bạn nắm vững kiến thức
+                thông qua các bài thi thử chất lượng cao.
+            </p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-4">
+                <a href="@Url.Action("DanhSachBaiThi", "Home")" class="text-decoration-none d-block h-100">
+                    <div class="card h-100 feature-card border-0 p-4 shadow-sm text-center">
+                        <div class="icon-box"><i class="bi bi-pencil-square text-primary fs-3"></i></div>
+                        <h5 class="fw-bold text-dark">Làm bài trực tuyến</h5>
+                        <p class="text-muted small mb-0">Thi trực tiếp trên website với giao diện thân thiện, dễ sử dụng.</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="#" class="text-decoration-none d-block h-100">
+                    <div class="card h-100 feature-card border-0 p-4 shadow-sm text-center">
+                        <div class="icon-box"><i class="bi bi-lightning-charge text-success fs-3"></i></div>
+                        <h5 class="fw-bold text-dark">Kết quả tức thì</h5>
+                        <p class="text-muted small mb-0">Biết ngay điểm số và xem lời giải chi tiết sau khi nộp bài.</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="#" class="text-decoration-none d-block h-100">
+                    <div class="card h-100 feature-card border-0 p-4 shadow-sm text-center">
+                        <div class="icon-box"><i class="bi bi-graph-up text-warning fs-3"></i></div>
+                        <h5 class="fw-bold text-dark">Thống kê điểm số</h5>
+                        <p class="text-muted small mb-0">Theo dõi lịch sử thi và sự tiến bộ của bản thân qua từng ngày.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+

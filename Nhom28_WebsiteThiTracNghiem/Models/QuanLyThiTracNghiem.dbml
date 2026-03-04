@@ -1,0 +1,388 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="QL_THI_TRACNGHIEM_1" Class="QuanLyThiTracNghiemDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Table Name="dbo.BackupHistory" Member="BackupHistories">
+    <Type Name="BackupHistory">
+      <Column Name="BackupID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="DatabaseName" Type="System.String" DbType="NVarChar(128)" CanBeNull="true" />
+      <Column Name="BackupType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="BackupFile" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="BackupDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.THONGKE" Member="THONGKEs">
+    <Type Name="THONGKE">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ThongKeID" Type="System.String" DbType="VarChar(7)" IsDbGenerated="true" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="UserID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="DeThiID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="SoCauDung" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SoCauSai" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DiemTrungBinh" Type="System.Decimal" DbType="Decimal(4,2)" CanBeNull="true" />
+      <Column Name="XepLoai" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="DETHI_THONGKE" Member="DETHI" ThisKey="DeThiID" OtherKey="DeThiID" Type="DETHI" IsForeignKey="true" />
+      <Association Name="NGUOIDUNG_THONGKE" Member="NGUOIDUNG" ThisKey="UserID" OtherKey="UserID" Type="NGUOIDUNG" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.BAILAM" Member="BAILAMs">
+    <Type Name="BAILAM">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="BaiLamID" Type="System.String" DbType="VarChar(7)" IsDbGenerated="true" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="UserID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="DeThiID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="ThoiGianBatDau" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ThoiGianNop" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ThoiGianLam" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Diem" Type="System.Decimal" DbType="Decimal(4,2)" CanBeNull="true" />
+      <Association Name="BAILAM_CHITIET_BAILAM" Member="CHITIET_BAILAMs" ThisKey="BaiLamID" OtherKey="BaiLamID" Type="CHITIET_BAILAM" />
+      <Association Name="DETHI_BAILAM" Member="DETHI" ThisKey="DeThiID" OtherKey="DeThiID" Type="DETHI" IsForeignKey="true" />
+      <Association Name="NGUOIDUNG_BAILAM" Member="NGUOIDUNG" ThisKey="UserID" OtherKey="UserID" Type="NGUOIDUNG" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.CAUHOI" Member="CAUHOIs">
+    <Type Name="CAUHOI">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CauHoiID" Type="System.String" DbType="VarChar(7)" IsDbGenerated="true" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="MonHocID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="NoiDung" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="DoKho" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="NguoiTao" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="NgayTao" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="CAUHOI_CHITIET_BAILAM" Member="CHITIET_BAILAMs" ThisKey="CauHoiID" OtherKey="CauHoiID" Type="CHITIET_BAILAM" />
+      <Association Name="CAUHOI_CHITIET_DETHI" Member="CHITIET_DETHIs" ThisKey="CauHoiID" OtherKey="CauHoiID" Type="CHITIET_DETHI" />
+      <Association Name="CAUHOI_DAPAN" Member="DAPANs" ThisKey="CauHoiID" OtherKey="CauHoiID" Type="DAPAN" />
+      <Association Name="MONHOC_CAUHOI" Member="MONHOC" ThisKey="MonHocID" OtherKey="MonHocID" Type="MONHOC" IsForeignKey="true" />
+      <Association Name="NGUOIDUNG_CAUHOI" Member="NGUOIDUNG" ThisKey="NguoiTao" OtherKey="UserID" Type="NGUOIDUNG" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.CHITIET_BAILAM" Member="CHITIET_BAILAMs">
+    <Type Name="CHITIET_BAILAM">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CTBLID" Type="System.String" DbType="VarChar(7)" IsDbGenerated="true" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="BaiLamID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="CauHoiID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="DapAnChon" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="DungSai" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="BAILAM_CHITIET_BAILAM" Member="BAILAM" ThisKey="BaiLamID" OtherKey="BaiLamID" Type="BAILAM" IsForeignKey="true" />
+      <Association Name="CAUHOI_CHITIET_BAILAM" Member="CAUHOI" ThisKey="CauHoiID" OtherKey="CauHoiID" Type="CAUHOI" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.CHITIET_DETHI" Member="CHITIET_DETHIs">
+    <Type Name="CHITIET_DETHI">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CTDTID" Type="System.String" DbType="VarChar(7)" IsReadOnly="true" IsDbGenerated="true" CanBeNull="true" />
+      <Column Name="DeThiID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="CauHoiID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Association Name="CAUHOI_CHITIET_DETHI" Member="CAUHOI" ThisKey="CauHoiID" OtherKey="CauHoiID" Type="CAUHOI" IsForeignKey="true" />
+      <Association Name="DETHI_CHITIET_DETHI" Member="DETHI" ThisKey="DeThiID" OtherKey="DeThiID" Type="DETHI" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.DAPAN" Member="DAPANs">
+    <Type Name="DAPAN">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="DapAnID" Type="System.String" DbType="VarChar(7)" IsDbGenerated="true" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="CauHoiID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="NoiDungDapAn" Type="System.String" DbType="NVarChar(300) NOT NULL" CanBeNull="false" />
+      <Column Name="Dung" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="CAUHOI_DAPAN" Member="CAUHOI" ThisKey="CauHoiID" OtherKey="CauHoiID" Type="CAUHOI" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.DETHI" Member="DETHIs">
+    <Type Name="DETHI">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="DeThiID" Type="System.String" DbType="VarChar(7)" IsDbGenerated="true" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="TenDe" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="MonHocID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="NguoiTao" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="TongSoCau" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ThoiGian" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NgayTao" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="DETHI_THONGKE" Member="THONGKEs" ThisKey="DeThiID" OtherKey="DeThiID" Type="THONGKE" />
+      <Association Name="DETHI_BAILAM" Member="BAILAMs" ThisKey="DeThiID" OtherKey="DeThiID" Type="BAILAM" />
+      <Association Name="DETHI_CHITIET_DETHI" Member="CHITIET_DETHIs" ThisKey="DeThiID" OtherKey="DeThiID" Type="CHITIET_DETHI" />
+      <Association Name="DETHI_LICHTHI" Member="LICHTHIs" ThisKey="DeThiID" OtherKey="DeThiID" Type="LICHTHI" />
+      <Association Name="MONHOC_DETHI" Member="MONHOC" ThisKey="MonHocID" OtherKey="MonHocID" Type="MONHOC" IsForeignKey="true" />
+      <Association Name="NGUOIDUNG_DETHI" Member="NGUOIDUNG" ThisKey="NguoiTao" OtherKey="UserID" Type="NGUOIDUNG" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.LICHTHI" Member="LICHTHIs">
+    <Type Name="LICHTHI">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="LichThiID" Type="System.String" DbType="VarChar(7)" IsDbGenerated="true" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="DeThiID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="LopID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="NgayThi" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="GioBatDau" Type="System.TimeSpan" DbType="Time" CanBeNull="true" />
+      <Column Name="GioKetThuc" Type="System.TimeSpan" DbType="Time" CanBeNull="true" />
+      <Column Name="HinhThuc" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="DETHI_LICHTHI" Member="DETHI" ThisKey="DeThiID" OtherKey="DeThiID" Type="DETHI" IsForeignKey="true" />
+      <Association Name="LOP_LICHTHI" Member="LOP" ThisKey="LopID" OtherKey="LopID" Type="LOP" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.LOP" Member="LOPs">
+    <Type Name="LOP">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="LopID" Type="System.String" DbType="VarChar(7)" IsDbGenerated="true" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="TenLop" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="MonHocID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="NienKhoa" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="GiaoVien" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Association Name="LOP_LICHTHI" Member="LICHTHIs" ThisKey="LopID" OtherKey="LopID" Type="LICHTHI" />
+      <Association Name="LOP_NGUOIDUNG_LOP" Member="NGUOIDUNG_LOPs" ThisKey="LopID" OtherKey="LopID" Type="NGUOIDUNG_LOP" />
+      <Association Name="MONHOC_LOP" Member="MONHOC" ThisKey="MonHocID" OtherKey="MonHocID" Type="MONHOC" IsForeignKey="true" />
+      <Association Name="NGUOIDUNG_LOP" Member="NGUOIDUNG" ThisKey="GiaoVien" OtherKey="UserID" Type="NGUOIDUNG" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.MONHOC" Member="MONHOCs">
+    <Type Name="MONHOC">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="MonHocID" Type="System.String" DbType="VarChar(7)" IsDbGenerated="true" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="TenMonHoc" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="SoTinChi" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="MONHOC_CAUHOI" Member="CAUHOIs" ThisKey="MonHocID" OtherKey="MonHocID" Type="CAUHOI" />
+      <Association Name="MONHOC_DETHI" Member="DETHIs" ThisKey="MonHocID" OtherKey="MonHocID" Type="DETHI" />
+      <Association Name="MONHOC_LOP" Member="LOPs" ThisKey="MonHocID" OtherKey="MonHocID" Type="LOP" />
+    </Type>
+  </Table>
+  <Table Name="dbo.NGUOIDUNG" Member="NGUOIDUNGs">
+    <Type Name="NGUOIDUNG">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="UserID" Type="System.String" DbType="VarChar(7)" IsDbGenerated="true" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="HoTen" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="TenDangNhap" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="MatKhau" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="Email" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="SoDienThoai" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="GioiTinh" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="NgaySinh" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="NgayTao" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="TrangThai" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="NGUOIDUNG_THONGKE" Member="THONGKEs" ThisKey="UserID" OtherKey="UserID" Type="THONGKE" />
+      <Association Name="NGUOIDUNG_BAILAM" Member="BAILAMs" ThisKey="UserID" OtherKey="UserID" Type="BAILAM" />
+      <Association Name="NGUOIDUNG_CAUHOI" Member="CAUHOIs" ThisKey="UserID" OtherKey="NguoiTao" Type="CAUHOI" />
+      <Association Name="NGUOIDUNG_DETHI" Member="DETHIs" ThisKey="UserID" OtherKey="NguoiTao" Type="DETHI" />
+      <Association Name="NGUOIDUNG_LOP" Member="LOPs" ThisKey="UserID" OtherKey="GiaoVien" Type="LOP" />
+      <Association Name="NGUOIDUNG_NGUOIDUNG_LOP" Member="NGUOIDUNG_LOPs" ThisKey="UserID" OtherKey="UserID" Type="NGUOIDUNG_LOP" />
+      <Association Name="NGUOIDUNG_NGUOIDUNG_PHANQUYEN" Member="NGUOIDUNG_PHANQUYENs" ThisKey="UserID" OtherKey="UserID" Type="NGUOIDUNG_PHANQUYEN" />
+      <Association Name="NGUOIDUNG_NHATKYHETHONG" Member="NHATKYHETHONGs" ThisKey="UserID" OtherKey="UserID" Type="NHATKYHETHONG" />
+    </Type>
+  </Table>
+  <Table Name="dbo.NGUOIDUNG_LOP" Member="NGUOIDUNG_LOPs">
+    <Type Name="NGUOIDUNG_LOP">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="NDLID" Type="System.String" DbType="VarChar(7)" IsDbGenerated="true" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="UserID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="LopID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Association Name="LOP_NGUOIDUNG_LOP" Member="LOP" ThisKey="LopID" OtherKey="LopID" Type="LOP" IsForeignKey="true" />
+      <Association Name="NGUOIDUNG_NGUOIDUNG_LOP" Member="NGUOIDUNG" ThisKey="UserID" OtherKey="UserID" Type="NGUOIDUNG" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.NGUOIDUNG_PHANQUYEN" Member="NGUOIDUNG_PHANQUYENs">
+    <Type Name="NGUOIDUNG_PHANQUYEN">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ND_PQID" Type="System.String" DbType="VarChar(7)" IsDbGenerated="true" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="UserID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="QuyenID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Association Name="NGUOIDUNG_NGUOIDUNG_PHANQUYEN" Member="NGUOIDUNG" ThisKey="UserID" OtherKey="UserID" Type="NGUOIDUNG" IsForeignKey="true" />
+      <Association Name="PHANQUYEN_NGUOIDUNG_PHANQUYEN" Member="PHANQUYEN" ThisKey="QuyenID" OtherKey="QuyenID" Type="PHANQUYEN" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.NHATKYHETHONG" Member="NHATKYHETHONGs">
+    <Type Name="NHATKYHETHONG">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="LogID" Type="System.String" DbType="VarChar(7)" IsDbGenerated="true" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="UserID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="ThoiGian" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="HanhDong" Type="System.String" DbType="NVarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="MoTaChiTiet" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Association Name="NGUOIDUNG_NHATKYHETHONG" Member="NGUOIDUNG" ThisKey="UserID" OtherKey="UserID" Type="NGUOIDUNG" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PHANQUYEN" Member="PHANQUYENs">
+    <Type Name="PHANQUYEN">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="QuyenID" Type="System.String" DbType="VarChar(7)" IsDbGenerated="true" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="TenQuyen" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="MoTa" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Association Name="PHANQUYEN_NGUOIDUNG_PHANQUYEN" Member="NGUOIDUNG_PHANQUYENs" ThisKey="QuyenID" OtherKey="QuyenID" Type="NGUOIDUNG_PHANQUYEN" />
+    </Type>
+  </Table>
+  <Function Name="dbo.SP_CapNhatCauHoi" Method="SP_CapNhatCauHoi">
+    <Parameter Name="CauHoiID" Parameter="cauHoiID" Type="System.String" DbType="VarChar(7)" />
+    <Parameter Name="NoiDung" Parameter="noiDung" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="DoKho" Parameter="doKho" Type="System.String" DbType="NVarChar(20)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.SP_TaoLichThi" Method="SP_TaoLichThi">
+    <Parameter Name="DeThiID" Parameter="deThiID" Type="System.String" DbType="VarChar(7)" />
+    <Parameter Name="LopID" Parameter="lopID" Type="System.String" DbType="VarChar(7)" />
+    <Parameter Name="Ngay" Parameter="ngay" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="GBD" Parameter="gBD" Type="System.TimeSpan" DbType="Time" />
+    <Parameter Name="GKT" Parameter="gKT" Type="System.TimeSpan" DbType="Time" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.SP_CapNhatLichThi" Method="SP_CapNhatLichThi">
+    <Parameter Name="LichThiID" Parameter="lichThiID" Type="System.String" DbType="VarChar(7)" />
+    <Parameter Name="Ngay" Parameter="ngay" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="GBD" Parameter="gBD" Type="System.TimeSpan" DbType="Time" />
+    <Parameter Name="GKT" Parameter="gKT" Type="System.TimeSpan" DbType="Time" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.SP_CapNhatThongKe" Method="SP_CapNhatThongKe">
+    <Parameter Name="UserID" Parameter="userID" Type="System.String" DbType="VarChar(7)" />
+    <ElementType Name="SP_CapNhatThongKeResult">
+      <Column Name="MaNguoiDung" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="SoCauDung" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SoCauSai" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DiemTrungBinh" Type="System.Decimal" DbType="Decimal(4,2)" CanBeNull="true" />
+      <Column Name="XepLoai" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SP_DemDeThiTheoMon" Method="SP_DemDeThiTheoMon">
+    <ElementType Name="SP_DemDeThiTheoMonResult">
+      <Column Name="MonHocID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="TenMonHoc" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="SoDeThi" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SP_LayBaiLamTheoLop" Method="SP_LayBaiLamTheoLop">
+    <Parameter Name="LopID" Parameter="lopID" Type="System.String" DbType="VarChar(7)" />
+    <ElementType Name="SP_LayBaiLamTheoLopResult">
+      <Column Name="BaiLamID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="UserID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="HoTen" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="DeThiID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="Diem" Type="System.Decimal" DbType="Decimal(4,2)" CanBeNull="true" />
+      <Column Name="ThoiGianNop" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SP_LayBaiLamTheoMon" Method="SP_LayBaiLamTheoMon">
+    <Parameter Name="MonHocID" Parameter="monHocID" Type="System.String" DbType="VarChar(7)" />
+    <ElementType Name="SP_LayBaiLamTheoMonResult">
+      <Column Name="BaiLamID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="UserID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="HoTen" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="DeThiID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="TenDe" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="Diem" Type="System.Decimal" DbType="Decimal(4,2)" CanBeNull="true" />
+      <Column Name="ThoiGianNop" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SP_LayChiTietDeDayDu" Method="SP_LayChiTietDeDayDu">
+    <Parameter Name="DeThiID" Parameter="deThiID" Type="System.String" DbType="VarChar(7)" />
+    <ElementType Name="SP_LayChiTietDeDayDuResult">
+      <Column Name="DeThiID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="CauHoiID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="NoiDungCauHoi" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="DoKho" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="DapAnID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="NoiDungDapAn" Type="System.String" DbType="NVarChar(300) NOT NULL" CanBeNull="false" />
+      <Column Name="Dung" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SP_TaoDeThiTuDong" Method="SP_TaoDeThiTuDong">
+    <Parameter Name="TenDe" Parameter="tenDe" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="MonHocID" Parameter="monHocID" Type="System.String" DbType="VarChar(7)" />
+    <Parameter Name="NguoiTao" Parameter="nguoiTao" Type="System.String" DbType="VarChar(7)" />
+    <Parameter Name="SoCau" Parameter="soCau" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ThoiGian" Parameter="thoiGian" Type="System.Int32" DbType="Int" />
+    <ElementType Name="SP_TaoDeThiTuDongResult">
+      <Column Name="KetQua" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="MaDeThi" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="SoCauChon" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SP_ThemCauHoiVaDapAn" Method="SP_ThemCauHoiVaDapAn">
+    <Parameter Name="MonHocID" Parameter="monHocID" Type="System.String" DbType="VarChar(7)" />
+    <Parameter Name="NoiDung" Parameter="noiDung" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="DoKho" Parameter="doKho" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="NguoiTao" Parameter="nguoiTao" Type="System.String" DbType="VarChar(7)" />
+    <Parameter Name="DA1" Parameter="dA1" Type="System.String" DbType="NVarChar(300)" />
+    <Parameter Name="DA2" Parameter="dA2" Type="System.String" DbType="NVarChar(300)" />
+    <Parameter Name="DA3" Parameter="dA3" Type="System.String" DbType="NVarChar(300)" />
+    <Parameter Name="DA4" Parameter="dA4" Type="System.String" DbType="NVarChar(300)" />
+    <Parameter Name="DAP_DUNG" Parameter="dAP_DUNG" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.SP_ThemNguoiDung" Method="SP_ThemNguoiDung">
+    <Parameter Name="HoTen" Parameter="hoTen" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="TenDangNhap" Parameter="tenDangNhap" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="MatKhau" Parameter="matKhau" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="Email" Parameter="email" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="SoDienThoai" Parameter="soDienThoai" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="GioiTinh" Parameter="gioiTinh" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="NgaySinh" Parameter="ngaySinh" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="TenQuyen" Parameter="tenQuyen" Type="System.String" DbType="NVarChar(100)" />
+    <ElementType Name="SP_ThemNguoiDungResult">
+      <Column Name="KetQua" Type="System.String" DbType="NVarChar(16) NOT NULL" CanBeNull="false" />
+      <Column Name="MaNguoiDung" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="QuyenDuocGan" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SP_Top10HocSinh" Method="SP_Top10HocSinh">
+    <ElementType Name="SP_Top10HocSinhResult">
+      <Column Name="UserID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="HoTen" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="DiemTrungBinh" Type="System.Decimal" DbType="Decimal(38,6)" CanBeNull="true" />
+      <Column Name="SoBaiThi" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.TRAN_ThemDeThiChiTiet" Method="TRAN_ThemDeThiChiTiet">
+    <Parameter Name="TenDe" Parameter="tenDe" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="MonHocID" Parameter="monHocID" Type="System.String" DbType="VarChar(7)" />
+    <Parameter Name="NguoiTao" Parameter="nguoiTao" Type="System.String" DbType="VarChar(7)" />
+    <Parameter Name="ThoiGian" Parameter="thoiGian" Type="System.Int32" DbType="Int" />
+    <ElementType Name="TRAN_ThemDeThiChiTietResult">
+      <Column Name="DeThiID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="SoCau" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.TRAN_LuuKetQuaThi" Method="TRAN_LuuKetQuaThi">
+    <Parameter Name="UserID" Parameter="userID" Type="System.String" DbType="VarChar(7)" />
+    <Parameter Name="DeThiID" Parameter="deThiID" Type="System.String" DbType="VarChar(7)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.SP_XoaDeThi" Method="SP_XoaDeThi">
+    <Parameter Name="DeThiID" Parameter="deThiID" Type="System.String" DbType="VarChar(7)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.usp_DangKyNguoiDung" Method="usp_DangKyNguoiDung">
+    <Parameter Name="TenDangNhap" Parameter="tenDangNhap" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="Email" Parameter="email" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="MatKhau" Parameter="matKhau" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="HoTen" Parameter="hoTen" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="SoDienThoai" Parameter="soDienThoai" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="NgaySinh" Parameter="ngaySinh" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="GioiTinh" Parameter="gioiTinh" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="QuyenID" Parameter="quyenID" Type="System.String" DbType="VarChar(7)" />
+    <ElementType Name="usp_DangKyNguoiDungResult">
+      <Column Name="Result" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Message" Type="System.String" DbType="NVarChar(25) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SP_LayDanhSachCauHoiTheoMon" Method="SP_LayDanhSachCauHoiTheoMon">
+    <Parameter Name="TenMonHoc" Parameter="tenMonHoc" Type="System.String" DbType="NVarChar(200)" />
+    <ElementType Name="SP_LayDanhSachCauHoiTheoMonResult">
+      <Column Name="CauHoiID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="NoiDung" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="DoKho" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="TenMonHoc" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="NguoiTao" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="PA_A" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="PA_B" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="PA_C" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="PA_D" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="DapAnDung" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_DangNhap" Method="usp_DangNhap">
+    <Parameter Name="TenDangNhapHoacEmail" Parameter="tenDangNhapHoacEmail" Type="System.String" DbType="NVarChar(100)" />
+    <ElementType Name="usp_DangNhapResult">
+      <Column Name="UserID" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TenDangNhap" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Email" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="MatKhau" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="HoTen" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="TenVaiTro" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>

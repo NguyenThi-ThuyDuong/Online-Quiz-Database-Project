@@ -1,0 +1,102 @@
+﻿<style >
+:root {
+    --sidebar-width: 260px;
+    --primary-navy: #0F3D82; /* Màu xanh đậm của Smart Test */
+    --primary-light: #2679FF; /* Màu xanh sáng khi hover/active */
+    --text-color: #fff;
+}
+
+body {
+    background-color: #F8F9FA;
+    overflow-x: hidden;
+}
+
+/* --- 1. SIDEBAR SETUP --- */
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh; /* Full chiều cao màn hình */
+    position: fixed; /* Cố định bên trái */
+    top: 0;
+    left: 0;
+    background-color: var(--primary-navy);
+    color: var(--text-color);
+    z-index: 1000;
+    transition: all 0.3s;
+    box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar-header {
+    padding: 25px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+}
+
+    .sidebar-header h4 {
+        font-weight: 700;
+        font-size: 1.4rem;
+        margin: 0;
+        letter-spacing: 1px;
+    }
+
+.sidebar-menu {
+    list-style: none;
+    padding: 20px 10px;
+    margin: 0;
+}
+
+    .sidebar-menu li {
+        margin-bottom: 8px;
+    }
+
+    .sidebar-menu a {
+        color: rgba(255,255,255,0.8);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-size: 15px;
+        transition: all 0.3s;
+    }
+
+    .sidebar-menu i {
+        width: 25px;
+        margin-right: 10px;
+        text-align: center;
+    }
+
+    /* Hiệu ứng Hover và Active */
+    .sidebar-menu a:hover,
+    .sidebar-menu a.active {
+        background-color: var(--primary-light);
+        color: white;
+        font-weight: 600;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+/* --- 2. MAIN CONTENT SETUP --- */
+.main-content {
+    margin-left: var(--sidebar-width); /* Đẩy nội dung sang phải bằng chiều rộng sidebar */
+    padding: 30px;
+    width: calc(100% - var(--sidebar-width));
+    min-height: 100vh;
+}
+
+/* --- 3. CUSTOM CARDS (Style giống ảnh Dashboard bạn gửi) --- */
+.card-custom {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    background: white;
+    transition: transform 0.2s;
+}
+
+    .card-custom:hover {
+        transform: translateY(-5px);
+    }
+
+.text-navy {
+    color: var(--primary-navy);
+}
+
+</style >

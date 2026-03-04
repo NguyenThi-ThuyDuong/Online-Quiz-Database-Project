@@ -1,0 +1,174 @@
+﻿@model IEnumerable<Nhom28_WebsiteThiTracNghiem.Models.LopHocDTO>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Quản lý Lớp Học";
+}
+
+<div class="wrapper-custom d-flex">
+
+    <!-- Sidebar -->
+    <nav class="sidebar-custom d-flex flex-column">
+        <div class="sidebar-brand p-3 fw-bold fs-5 text-white border-bottom">
+            <i class="fas fa-shield-alt me-2"></i> SMART TEST
+        </div>
+
+        <div class="sidebar-menu flex-grow-1 mt-2">
+            <a href="@Url.Action("TrangChu","Admin")" class="nav-link-custom">
+                <i class="fas fa-home me-2"></i> Dashboard
+            </a>
+            <a href="@Url.Action("QuanLyMonHoc","Admin")" class="nav-link-custom">
+                <i class="fas fa-book me-2"></i> Quản lý Môn học
+            </a>
+            <a href="@Url.Action("DSCauHoiTheoMon","Admin")" class="nav-link-custom">
+                <i class="fas fa-question-circle me-2"></i> Ngân hàng Câu hỏi
+            </a>
+            <a href="@Url.Action("QuanLyDeThi","Admin")" class="nav-link-custom">
+                <i class="fas fa-file-alt me-2"></i> Quản lý Đề thi
+            </a>
+            <a href="@Url.Action("QuanLyLichThi","Admin")" class="nav-link-custom">
+                <i class="fas fa-calendar-check me-2"></i> Kỳ thi / Lịch thi
+            </a>
+            <a href="@Url.Action("QuanLyLopHoc","Admin")" class="nav-link-custom active">
+                <i class="fas fa-users me-2"></i> Quản lý Lớp học
+            </a>
+            <a href="@Url.Action("BaoCaoThongKe","Admin")" class="nav-link-custom">
+                <i class="fas fa-chart-pie me-2"></i> Báo cáo Thống kê
+            </a>
+        </div>
+
+        <div class="p-3 border-top mt-auto">
+            <a href="/Account/Logout" class="nav-link-custom text-white">
+                <i class="fas fa-sign-out-alt me-2"></i> Đăng xuất
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="main-content flex-grow-1 p-4">
+        <h3 class="fw-bold mb-4 text-dark"><i class="fas fa-users me-2 text-primary"></i> Quản lý Lớp Học</h3>
+
+        <!-- Thêm Lớp -->
+        <div class="card card-custom p-3 mb-4 shadow-sm">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold text-primary m-0"><i class="fas fa-plus-circle me-2"></i> Thêm Lớp mới</h5>
+                <a href="@Url.Action("ThemLopHoc","Admin")" class="btn btn-primary fw-bold btn-sm">
+                    <i class="fas fa-plus me-1"></i> Thêm Lớp
+                </a>
+            </div>
+        </div>
+
+        <!-- Danh sách lớp học -->
+        <div class="card card-custom p-0 overflow-hidden shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="bg-light text-secondary">
+                        <tr>
+                            <th class="ps-4">Mã Lớp</th>
+                            <th>Tên Lớp</th>
+                            <th>Môn Học</th>
+                            <th>Giáo Viên CN</th>
+                            <th>Niên Khóa</th>
+                            <th class="text-end pe-4">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4 fw-bold text-muted">@item.LopID</td>
+                                    <td>
+                                        <a href="@Url.Action("ChiTietLopHoc","Admin", new { id = item.LopID })"
+                                           class="text-decoration-none fw-bold text-primary">
+                                            @item.TenLop
+                                        </a>
+                                    </td>
+                                    <td><span class="badge bg-info text-dark">@item.TenMonHoc</span></td>
+                                    <td>@item.TenGiaoVien</td>
+                                    <td>@item.NienKhoa</td>
+                                    <td class="text-end pe-4">
+                                        <a href="@Url.Action("ChiTietLopHoc","Admin", new { id = item.LopID })"
+                                           class="btn btn-sm btn-outline-primary" title="Xem kết quả thi">
+                                            <i class="fas fa-poll-h"></i> Xem bài làm
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center py-4 text-muted">Chưa có lớp học nào.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+<style>
+    :root {
+        --sidebar-width: 260px;
+        --sidebar-bg: #0d47a1;
+        --sidebar-active: #1976d2;
+        --bg-light: #f0f2f5;
+    }
+
+    .wrapper-custom {
+        display: flex;
+        min-height: 100vh;
+        background-color: var(--bg-light);
+    }
+
+    .sidebar-custom {
+        width: var(--sidebar-width);
+        background-color: var(--sidebar-bg);
+        color: white;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar-brand {
+        font-size: 1.25rem;
+        letter-spacing: 1px;
+    }
+
+    .nav-link-custom {
+        display: flex;
+        align-items: center;
+        padding: 12px 15px;
+        color: rgba(255,255,255,0.85);
+        text-decoration: none;
+        border-radius: 6px;
+        margin: 5px 10px;
+        transition: 0.2s;
+    }
+
+        .nav-link-custom:hover {
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .nav-link-custom.active {
+            background-color: var(--sidebar-active);
+            font-weight: 700;
+            color: white;
+        }
+
+    .main-content {
+        padding: 30px;
+        flex-grow: 1;
+    }
+
+    .card-custom {
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        background: white;
+        margin-bottom: 20px;
+    }
+</style>

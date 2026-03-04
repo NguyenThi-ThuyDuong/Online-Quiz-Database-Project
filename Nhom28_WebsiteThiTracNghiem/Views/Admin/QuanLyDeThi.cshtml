@@ -1,0 +1,191 @@
+﻿@model IEnumerable<Nhom28_WebsiteThiTracNghiem.Models.DeThiDTO>
+
+@{
+    ViewBag.Title = "Quản lý Đề thi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.ActivePage = "QuanLyDeThi";
+}
+
+<div class="wrapper d-flex" style="height:100vh;">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <a href="@Url.Action("TrangChu","Admin")" class="text-white text-decoration-none">
+                <i class="fas fa-shield-alt me-2"></i> SMART TEST
+            </a>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li><a href="@Url.Action("TrangChu","Admin")" class="nav-link @(ViewBag.ActivePage=="TrangChu"?"active":"")"><i class="fas fa-home menu-icon"></i> Dashboard</a></li>
+            <li><a href="@Url.Action("QuanLyMonHoc","Admin")" class="nav-link @(ViewBag.ActivePage=="QuanLyMonHoc"?"active":"")"><i class="fas fa-book menu-icon"></i> Quản lý Môn học</a></li>
+            <li><a href="@Url.Action("DSCauHoiTheoMon","Admin")" class="nav-link @(ViewBag.ActivePage=="DSCauHoiTheoMon"?"active":"")"><i class="fas fa-question-circle menu-icon"></i> Ngân hàng Câu hỏi</a></li>
+            <li><a href="@Url.Action("QuanLyDeThi","Admin")" class="nav-link @(ViewBag.ActivePage=="QuanLyDeThi"?"active":"")"><i class="fas fa-file-alt menu-icon"></i> Quản lý Đề thi</a></li>
+            <li><a href="@Url.Action("QuanLyLopHoc","Admin")" class="nav-link @(ViewBag.ActivePage=="QuanLyLopHoc"?"active":"")"><i class="fas fa-users menu-icon"></i> Quản lý Lớp học</a></li>
+            <li><a href="@Url.Action("BaoCaoThongKe","Admin")" class="nav-link @(ViewBag.ActivePage=="BaoCaoThongKe"?"active":"")"><i class="fas fa-chart-pie menu-icon"></i> Báo cáo Thống kê</a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <a href="/Account/Logout" class="nav-link text-white d-flex align-items-center">
+                <i class="fas fa-sign-out-alt menu-icon"></i> Đăng xuất
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="header d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h3 class="fw-bold">Danh sách Đề thi</h3>
+            </div>
+         
+        </div>
+
+        <!-- Table content giữ nguyên -->
+        <div class="card p-4 table-card">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="bg-light">
+                        <tr>
+                            <th>Mã Đề</th>
+                            <th>Thông tin Đề Thi</th>
+                            <th>Môn Học</th>
+                            <th>Người Tạo</th>
+                            <th>Thời Gian</th>
+                            <th>Ngày Tạo</th>
+                            <th class="text-end">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="fw-bold text-primary">#@item.DeThiID</td>
+                                    <td>
+                                        <div class="fw-bold">@item.TenDe</div>
+                                        <div class="small text-muted"><i class="fas fa-list-check me-1"></i>@item.TongSoCau câu hỏi</div>
+                                    </td>
+                                    <td><span class="badge bg-info text-white rounded-pill px-2 py-1">@item.TenMonHoc</span></td>
+                                    <td class="small text-secondary fw-500">@item.NguoiTao</td>
+                                    <td><span class="badge bg-light text-dark border"><i class="far fa-clock text-primary me-1"></i> @item.ThoiGian</span></td>
+                                    <td class="small text-muted">@((item.NgayTao.HasValue)?item.NgayTao.Value.ToString("dd/MM/yyyy"):"--/--/----")</td>
+                                    <td class="text-end">
+                                        <a href="@Url.Action("ChiTietDeThi", "Admin", new { id=item.DeThiID })" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-bold">
+                                            Chi tiết <i class="fas fa-chevron-right ms-1"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7" class="text-center py-5">
+                                    <h5 class="text-muted">Chưa có đề thi nào!</h5>
+                                    <button class="btn btn-primary rounded-pill px-4 fw-bold mt-2">Tạo ngay</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+<style>
+    :root {
+        --sidebar-bg: #0d47a1;
+        --sidebar-hover: #1565c0;
+        --sidebar-active: #1976d2;
+        --main-bg: #f0f2f5;
+    }
+
+    body {
+        margin: 0;
+        font-family: Segoe UI, sans-serif;
+        background: var(--main-bg);
+    }
+
+    .wrapper {
+        display: flex;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 260px;
+        background: var(--sidebar-bg);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+        box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    }
+
+    .sidebar-brand {
+        padding: 20px;
+        font-size: 1.3rem;
+        font-weight: 800;
+        text-align: center;
+    }
+
+    .sidebar-menu {
+        flex-grow: 1;
+        list-style: none;
+        padding: 10px;
+        margin: 0;
+        overflow-y: auto;
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        padding: 12px 15px;
+        color: rgba(255,255,255,0.85);
+        text-decoration: none;
+        border-radius: 6px;
+        margin-bottom: 5px;
+        transition: 0.2s;
+        font-weight: 500;
+    }
+
+        .nav-link:hover {
+            background: var(--sidebar-hover);
+            color: white;
+        }
+
+        .nav-link.active {
+            background: var(--sidebar-active);
+            font-weight: 700;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+    .menu-icon {
+        width: 25px;
+        margin-right: 10px;
+        text-align: center;
+        font-size: 1.1rem;
+    }
+
+    .sidebar-footer {
+        padding: 15px;
+    }
+
+    .main {
+        flex-grow: 1;
+        padding: 25px;
+        overflow-y: auto;
+        background: var(--main-bg);
+    }
+
+    /* Table card */
+    .table-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        padding: 20px;
+    }
+</style>

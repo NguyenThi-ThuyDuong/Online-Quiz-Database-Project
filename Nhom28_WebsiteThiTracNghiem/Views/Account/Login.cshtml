@@ -1,0 +1,200 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập - Smart Test";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    :root {
+        --primary-blue: #1e3c72;
+        --secondary-blue: #2a5298;
+        --accent-cyan: #00d2ff;
+    }
+
+    body {
+        background-color: #f0f2f5;
+    }
+
+    /* Container chính để căn giữa màn hình */
+    .login-wrapper {
+        min-height: calc(100vh - 200px); /* Trừ đi chiều cao header/footer */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 0;
+    }
+
+    .login-card {
+        background: #fff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        border: none;
+        display: flex;
+        width: 100%;
+        max-width: 1000px;
+    }
+
+    /* Cột trái: Hình ảnh & Gradient */
+    .login-side-image {
+        background: linear-gradient(135deg, rgba(30, 60, 114, 0.9), rgba(42, 82, 152, 0.8)), url('../../content/anh5.jpg'); /* Sử dụng lại ảnh hero */
+        background-size: cover;
+        background-position: center;
+        width: 50%;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        color: white;
+    }
+
+    /* Cột phải: Form đăng nhập */
+    .login-side-form {
+        width: 50%;
+        padding: 50px;
+        background: #fff;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        padding: 12px 15px;
+        border: 1px solid #e1e1e1;
+        background-color: #f8fafc;
+    }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
+            border-color: var(--primary-blue);
+            background-color: #fff;
+        }
+
+    .btn-login {
+        background: linear-gradient(to right, var(--primary-blue), var(--secondary-blue));
+        border: none;
+        border-radius: 10px;
+        padding: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        transition: 0.3s;
+        color: white;
+    }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 60, 114, 0.3);
+            color: white;
+        }
+
+    .social-login {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin-top: 20px;
+    }
+
+    .btn-social {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #ddd;
+        color: #555;
+        transition: 0.3s;
+        text-decoration: none;
+    }
+
+        .btn-social:hover {
+            background: var(--light-bg);
+            color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+
+    /* Responsive */
+    @@media (max-width: 991px) {
+        .login-side-image {
+            display: none;
+        }
+
+        .login-side-form {
+            width: 100%;
+            padding: 40px 20px;
+        }
+
+        .login-card {
+            max-width: 500px;
+        }
+    }
+</style>
+
+<div class="container login-wrapper">
+    <div class="login-card">
+
+        <div class="login-side-image text-center">
+            <i class="bi bi-rocket-takeoff mb-4" style="font-size: 4rem; color: var(--accent-cyan);"></i>
+            <h2 class="fw-bold mb-3">Chào mừng trở lại!</h2>
+            <p class="opacity-75">Đăng nhập để tiếp tục hành trình chinh phục kiến thức và thử thách bản thân với những đề thi mới nhất.</p>
+          
+        </div>
+
+        <div class="login-side-form">
+            <div class="text-center mb-5">
+                <h3 class="fw-bold text-dark">Đăng nhập</h3>
+                <p class="text-muted">Nhập thông tin tài khoản của bạn</p>
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger py-2 small">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>@ViewBag.Error
+                </div>
+            }
+
+            <form method="post" action="/Account/Login">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label class="form-label small fw-bold text-secondary">Tên đăng nhập hoặc Email</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-person"></i></span>
+                        <input type="text" name="TenDangNhap" class="form-control border-start-0" placeholder="Username/Email" required />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between">
+                        <label class="form-label small fw-bold text-secondary">Mật khẩu</label>
+                        <a href="#" class="small text-decoration-none">Quên mật khẩu?</a>
+                    </div>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-lock"></i></span>
+                        <input type="password" name="MatKhau" class="form-control border-start-0" placeholder="••••••••" required />
+                    </div>
+                </div>
+
+                <div class="mb-4 form-check">
+                    <input type="checkbox" class="form-check-input" id="remember">
+                    <label class="form-check-label small text-muted" for="remember">Ghi nhớ đăng nhập</label>
+                </div>
+
+                <button type="submit" class="btn btn-login w-100 mb-4 shadow-sm">
+                    ĐĂNG NHẬP NGAY <i class="bi bi-arrow-right ms-2"></i>
+                </button>
+
+                <div class="text-center">
+                    <span class="small text-muted">Hoặc đăng nhập bằng</span>
+                    <div class="social-login">
+                        <a href="#" class="btn-social"><i class="bi bi-google"></i></a>
+                        <a href="#" class="btn-social"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="btn-social"><i class="bi bi-github"></i></a>
+                    </div>
+                </div>
+
+                <div class="text-center mt-5">
+                    <p class="small text-muted">Chưa có tài khoản? <a href="/Account/Register" class="fw-bold text-primary text-decoration-none">Đăng ký thành viên</a></p>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>

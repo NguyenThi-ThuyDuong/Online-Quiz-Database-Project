@@ -1,0 +1,206 @@
+﻿@using Nhom28_WebsiteThiTracNghiem.Models
+@model IEnumerable<TopHocSinhGiaoVienViewModel>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>GiaoVien - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --primary-navy: #0F3D82;
+            --bg-light: #F8F9FA;
+            --header-gradient: linear-gradient(to right, #0F3D82, #2679FF);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-light);
+        }
+
+        .wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--primary-navy);
+            color: white;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-brand {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            color: var(--primary-navy);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 0;
+            flex-grow: 1;
+        }
+
+            .sidebar-menu a {
+                color: white;
+                text-decoration: none;
+                display: block;
+                padding: 12px 20px;
+                border-radius: 8px;
+                margin: 4px 10px;
+                transition: 0.2s;
+            }
+
+                .sidebar-menu a:hover, .sidebar-menu a.active {
+                    background-color: #0d6efd;
+                }
+
+        /* Main content */
+        .main-content {
+            flex-grow: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* căn giữa ngang */
+        }
+
+        .content-inner {
+            width: 100%;
+            max-width: 1200px; /* giới hạn chiều rộng */
+        }
+
+        /* Card custom */
+        .card-custom {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        /* Pie chart */
+        #gvPieChart {
+            width: 100% !important;
+            max-width: 400px;
+            height: 300px !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-brand">SMART TEST - TEACHER</div>
+            <ul class="sidebar-menu">
+                <li><a href="@Url.Action("TrangChu","GiaoVien")" class="active"><i class="fas fa-chart-line me-2"></i>Tổng quan</a></li>
+                <li><a href="@Url.Action("DSCauHoiTheoMon","GiaoVien")"><i class="fas fa-pencil-alt me-2"></i>Ngân hàng câu hỏi</a></li>
+                <li><a href="@Url.Action("QuanLyDeThi","GiaoVien")"><i class="fas fa-file-signature me-2"></i>Quản lý đề thi</a></li>
+                <li> <a href="@Url.Action("QuanLyLichThi","GiaoVien")"><i class="fas fa-calendar-alt me-2"></i> Quản lý Lịch Thi</a></li>
+                <li>
+                    <a href="@Url.Action("QuanLyKetQuaSinhVien","GiaoVien")">
+                        <i class="fas fa-user-check me-2"></i>Kết quả sinh viên
+                    </a>
+                </li>
+
+            </ul>
+            <div class="p-3 border-top border-secondary mt-auto">
+                <a href="@Url.Action("Logout","Account")" class="text-white text-decoration-none d-flex align-items-center">
+                    <i class="fas fa-sign-out-alt me-2"></i> Đăng xuất
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="main-content">
+            <div class="content-inner">
+                <div class="row g-4 mb-4">
+                    <div class="col-md-4">
+                        <div class="card card-custom p-4 border-start border-4 border-primary">
+                            <p class="text-muted mb-1 small fw-bold">CÂU HỎI ĐÃ SOẠN</p>
+                            <h2 class="fw-bold">@ViewBag.TongCauHoi</h2>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card card-custom p-4 border-start border-4 border-success">
+                            <p class="text-muted mb-1 small fw-bold">ĐỀ THI ĐÃ TẠO</p>
+                            <h2 class="fw-bold">@ViewBag.TongDeThi</h2>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card card-custom p-4 border-start border-4 border-info">
+                            <p class="text-muted mb-1 small fw-bold">MÔN HỌC ĐANG DẠY</p>
+                            <h2 class="fw-bold">@ViewBag.TongMonHoc</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-5">
+                        <div class="card card-custom h-100 p-4">
+                            <h6 class="fw-bold mb-4">Tỷ lệ câu hỏi theo môn</h6>
+                            <div style="height: 300px;">
+                                <canvas id="gvPieChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="card card-custom h-100 p-4">
+                            <h6 class="fw-bold mb-4">Điểm cao nhất (Đề thi của tôi)</h6>
+                            <table class="table">
+                                <thead>
+                                    <tr class="small text-muted">
+                                        <th>HỌ TÊN</th>
+                                        <th>TÊN ĐỀ</th>
+                                        <th class="text-end">ĐIỂM</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>@item.HoTen <br /><small class="text-muted">@item.UserID</small></td>
+                                            <td>@item.TenDe</td>
+                                            <td class="text-end fw-bold text-primary">@item.Diem</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('gvPieChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: @Html.Raw(Json.Encode(ViewBag.ChartLabels)),
+                datasets: [{
+                    data: @Html.Raw(Json.Encode(ViewBag.ChartData)),
+                    backgroundColor: ['#0F3D82', '#0d6efd', '#198754', '#ffc107']
+                }]
+            },
+            options: { maintainAspectRatio: false }
+        });
+    </script>
+</body>
+</html>
